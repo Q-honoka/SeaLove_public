@@ -58,7 +58,7 @@ public class LoadSceneManager : SingletonMonoBehaviour<LoadSceneManager>
         //ホストのプレイヤーオブジェクトが入れられていなかったら
         if (hostPlayer == null)
         {
-            hostPlayer = GethostPlayer();
+            hostPlayer = GetHostPlayer();
             if (hostPlayer != null)
                 netPlayerController = hostPlayer.GetComponent<NetPlayerController>();
         }
@@ -93,13 +93,13 @@ public class LoadSceneManager : SingletonMonoBehaviour<LoadSceneManager>
         }
     }
 
-    private GameObject GethostPlayer()
+    private GameObject GetHostPlayer()
     {
         GameObject[] player;
         player = GameObject.FindGameObjectsWithTag("Player");
         for (int i = 0; i < player.Length; i++)
         {
-            if (player[i].GetComponent<NetPlayerController>().playerId == 0)
+            if (player[i].GetComponent<NetPlayerController>().playerId == 1)
                 return player[i];
         }
         return null;

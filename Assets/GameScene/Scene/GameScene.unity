@@ -679,7 +679,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6486145077619044914, guid: 92a80e4144052554a971fe941429c1b6, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9178072654725488008, guid: 92a80e4144052554a971fe941429c1b6, type: 3}
       propertyPath: playerPrefab

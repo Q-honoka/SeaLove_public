@@ -1,5 +1,5 @@
 using Mirror;
-using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class NetPlayerController : NetworkBehaviour
 {
@@ -9,9 +9,16 @@ public class NetPlayerController : NetworkBehaviour
 
     [SyncVar] public int playerId;
 
+    private bool set;
+
+    private void Awake()
+    {
+        if (SceneManager.GetActiveScene().name == "TitleScene")
+            this.transform.position = new UnityEngine.Vector3(0, -100, 0);
+    }
     private void FixedUpdate()
     {
-        if (isLocalPlayer)
+        if (set == false && isLocalPlayer)
         {
             //Ž©•ª‚ªƒzƒXƒg‚È‚ç
             if (isServer)
@@ -23,6 +30,21 @@ public class NetPlayerController : NetworkBehaviour
             {
                 playerId = 2;
             }
+
+            if (SceneManager.GetActiveScene().name == "GameScene")
+            {
+                if (playerId == 1)
+                {
+                    this.transform.position = new UnityEngine.Vector3(2, 1.5f, 0);
+                }
+                else
+                {
+                    this.transform.position = new UnityEngine.Vector3(-2, 1.5f, 0);
+                }
+                this.transform.Find("Camera").gameObject.SetActive(true);
+            }
+
+            set = true;
         }
     }
 

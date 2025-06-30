@@ -391,7 +391,6 @@ MonoBehaviour:
   syncDirection: 0
   syncMode: 0
   syncInterval: 0
-  changeScene: 0
 --- !u!1 &6486145077619044914
 GameObject:
   m_ObjectHideFlags: 0
@@ -454,7 +453,7 @@ MonoBehaviour:
   disconnectInactiveConnections: 0
   disconnectInactiveTimeout: 60
   authenticator: {fileID: 0}
-  playerPrefab: {fileID: 8974728313664083630, guid: d862f8c91f811974489c57d7fe4e2e6f, type: 3}
+  playerPrefab: {fileID: 2153621143120069650, guid: aabbd8ed7d9bd4c4fb74e6f5450029ee, type: 3}
   autoCreatePlayer: 1
   playerSpawnMethod: 1
   spawnPrefabs: []
