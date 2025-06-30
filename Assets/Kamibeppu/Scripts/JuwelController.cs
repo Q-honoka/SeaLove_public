@@ -57,6 +57,9 @@ public class JuwelController : MonoBehaviour
     private IEnumerator RespawnJuwelCoroutine()
     {
         float RespawnTime = RespawnSeconds;
+        if (TimerGageController.Instance.LastMinite() == true)
+            RespawnTime /= 3;
+
         yield return new WaitForSeconds(RespawnTime);
         // Ä¶¬‚ÌŠÔŒo‰ß‚µ‚½‚çÄ•\¦‚·‚é
         juwelObj.SetActive(true);
