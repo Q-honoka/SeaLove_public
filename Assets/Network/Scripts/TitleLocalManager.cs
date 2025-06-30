@@ -152,7 +152,7 @@ public class TitleLocalManager : MonoBehaviour
         for (ipAdress4 = (ipAdress[3] / 10) * 10 - 10; GetPlayerCount() < 2 &&
              CallBacks.server == false &&
              CallBacks.client == false &&
-             ipAdress4 < ipAdress[3] + 20; ipAdress4++)
+             ipAdress4 < ipAdress[3] + 30; ipAdress4++)
         {
             if (GetPlayerCount() < 2)
                 netManager.StopClient();

@@ -26,23 +26,23 @@ public class DebugPlayerController : MonoBehaviour
         Vector3 rot = this.transform.eulerAngles;
         if (Input.GetKey(KeyCode.W))
         {
-            this.transform.position = new Vector3(rot.x - rotSpeed, rot.y, rot.z);
+            this.transform.rotation = Quaternion.Euler(rot.x - rotSpeed, rot.y, rot.z);
         }
         if (Input.GetKey(KeyCode.S))
         {
-            this.transform.position = new Vector3(rot.x + rotSpeed, rot.y, rot.z);
+            this.transform.rotation = Quaternion.Euler(rot.x + rotSpeed, rot.y, rot.z);
         }
         if (Input.GetKey(KeyCode.A))
         {
-            this.transform.position = new Vector3(rot.x, rot.y - rotSpeed, rot.z);
+            this.transform.rotation = Quaternion.Euler(rot.x, rot.y - rotSpeed, rot.z);
         }
         if (Input.GetKey(KeyCode.D))
         {
-            this.transform.position = new Vector3(rot.x, rot.y + rotSpeed, rot.z);
+            this.transform.rotation = Quaternion.Euler(rot.x, rot.y + rotSpeed, rot.z);
         }
-        if(Input.GetKeyDown(KeyCode.Space))
+        if(Input.GetKey(KeyCode.Space))
         {
-            rb.AddForce(this.transform.forward * speed);
+            transform.position += transform.forward * speed * Time.deltaTime;
         }
     }
 }
