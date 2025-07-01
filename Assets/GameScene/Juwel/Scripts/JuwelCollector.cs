@@ -6,22 +6,26 @@ public class JuwelCollector : MonoBehaviour
     [Header("宝石の再生成までの時間")]
     [SerializeField] private float RespawnSeconds;
 
+    private GameObject juwel;
+
+    private void Awake()
+    {
+        juwel = this.transform.GetChild(0).gameObject;
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
-
         {
             Debug.Log("Gem取得！");
             // 宝石のカウントを追加
             JuwelManager.instance.AddGem();
 
-            // 自分（宝石）を削除
-            Destroy(gameObject);
-
-            if (this.gameObject.activeSelf)
+            //宝石を見えなくする
+            if (juwel.activeSelf)
             {
                 StartCoroutine(RespawnJuwelCoroutine());
-                this.gameObject.SetActive(false);
+                juwel.SetActive(false);
             }
         }
     }
@@ -37,6 +41,6 @@ public class JuwelCollector : MonoBehaviour
 
         yield return new WaitForSeconds(RespawnTime);
         // 再生成の時間経過したら再表示する
-        this.gameObject.SetActive(true);
+        juwel.SetActive(true);
     }
 }

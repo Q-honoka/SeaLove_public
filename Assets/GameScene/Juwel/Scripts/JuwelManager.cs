@@ -25,8 +25,8 @@ public class JuwelManager : MonoBehaviour
     {
         //カウントアップ
         gemCount++;
-
-        UpdateUI();
+        if (TimerGageController.Instance.LastMinite() == false)
+            UpdateUI();
     }
 
     void UpdateUI()

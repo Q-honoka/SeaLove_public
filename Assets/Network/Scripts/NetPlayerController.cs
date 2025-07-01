@@ -7,6 +7,8 @@ public class NetPlayerController : NetworkBehaviour
     [SyncVar] public string netLoadSceneName;
     [SyncVar] public float netInterval;
 
+    [SyncVar] public int score;
+
     [SyncVar] public int playerId;
 
     private bool set;
@@ -30,8 +32,12 @@ public class NetPlayerController : NetworkBehaviour
             {
                 playerId = 2;
             }
-
+            //タイトルシーンであればスコアを初期化
             if (SceneManager.GetActiveScene().name == "GameScene")
+            {
+                score = 0;
+            }
+            else if (SceneManager.GetActiveScene().name == "GameScene")
             {
                 if (playerId == 1)
                 {

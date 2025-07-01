@@ -15,6 +15,7 @@ public class Timer : MonoBehaviour
             {
                 timeRemaining -= GameManager.Instance.myDeltaTime;
                 UpdateTimerDisplay(timeRemaining);
+                TimerGageController.Instance.SetTime(timeRemaining);
             }
             else
             {

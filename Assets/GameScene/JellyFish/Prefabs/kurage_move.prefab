@@ -26,11 +26,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3ad74e24c6e79a84b86504a34d3b2eb6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.883
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3ad74e24c6e79a84b86504a34d3b2eb6, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.032
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3ad74e24c6e79a84b86504a34d3b2eb6, type: 3}
       propertyPath: m_LocalRotation.w
@@ -118,4 +118,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76aaa507e7d9efd419166f44784f4460, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  stunDuration: 0
+  stunDuration: 3
