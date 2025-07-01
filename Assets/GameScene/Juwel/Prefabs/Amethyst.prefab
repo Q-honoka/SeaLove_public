@@ -82,17 +82,42 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8373970978761fd4893208fe9420ad8b, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1635063016373031688}
+      addedObject: {fileID: 5323374347595715389}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8373970978761fd4893208fe9420ad8b, type: 3}
       insertIndex: -1
-      addedObject: {fileID: -7805338235719975437}
+      addedObject: {fileID: -8441154125248385699}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8373970978761fd4893208fe9420ad8b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4554362467488336336}
   m_SourcePrefab: {fileID: 100100000, guid: 8373970978761fd4893208fe9420ad8b, type: 3}
 --- !u!1 &444827185549930657 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8373970978761fd4893208fe9420ad8b, type: 3}
   m_PrefabInstance: {fileID: 787353842943446512}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &1635063016373031688
+--- !u!64 &5323374347595715389
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 444827185549930657}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4915772229138543484, guid: 8373970978761fd4893208fe9420ad8b, type: 3}
+--- !u!65 &-8441154125248385699
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -107,13 +132,13 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.1, y: 0.05, z: 0.1}
+  m_Size: {x: 0.2, y: 0.05, z: 0.2}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &-7805338235719975437
+--- !u!114 &4554362467488336336
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -122,7 +147,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 444827185549930657}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a5c3cf58500438e45b88e5d7bd872e30, type: 3}
+  m_Script: {fileID: 11500000, guid: 0f85bb5d870857142a5043482973f90c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  RespawnSeconds: 30
+  RespawnSeconds: 10

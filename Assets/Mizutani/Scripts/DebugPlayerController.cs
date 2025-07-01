@@ -8,6 +8,7 @@ public class DebugPlayerController : MonoBehaviour
 
     [SerializeField] private float speed;
 
+    private bool run;
     private Rigidbody rb;
 
     void Start()
@@ -40,9 +41,16 @@ public class DebugPlayerController : MonoBehaviour
         {
             this.transform.rotation = Quaternion.Euler(rot.x, rot.y + rotSpeed, rot.z);
         }
-        if(Input.GetKey(KeyCode.Space))
+        if (Input.GetKeyDown(KeyCode.Space))
         {
-            transform.position += transform.forward * speed * Time.deltaTime;
+            rb.AddForce(this.transform.forward * speed * 200);
+            run = true;
+        }
+
+        if (run == true)
+        {
+            if (rb.velocity.magnitude < 1)
+                rb.AddForce(this.transform.forward * speed);
         }
     }
 }
