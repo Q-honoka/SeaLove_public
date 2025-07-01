@@ -15,8 +15,7 @@ public class NetPlayerController : NetworkBehaviour
 
     private void Awake()
     {
-        if (SceneManager.GetActiveScene().name == "TitleScene")
-            this.transform.position = new UnityEngine.Vector3(0, -100, 0);
+
     }
     private void FixedUpdate()
     {
@@ -33,12 +32,13 @@ public class NetPlayerController : NetworkBehaviour
                 playerId = 2;
             }
             //タイトルシーンであればスコアを初期化
-            if (SceneManager.GetActiveScene().name == "GameScene")
+            if (SceneManager.GetActiveScene().name == "TitleScene")
             {
-                score = 0;
+                this.transform.position = new UnityEngine.Vector3(0, -100, 0);
             }
             else if (SceneManager.GetActiveScene().name == "GameScene")
             {
+                score = 0;
                 if (playerId == 1)
                 {
                     this.transform.position = new UnityEngine.Vector3(2, 1.5f, 0);
@@ -48,6 +48,11 @@ public class NetPlayerController : NetworkBehaviour
                     this.transform.position = new UnityEngine.Vector3(-2, 1.5f, 0);
                 }
                 this.transform.Find("Camera").gameObject.SetActive(true);
+            }
+            else if (SceneManager.GetActiveScene().name == "ResultScene")
+            {
+                this.transform.Find("Camera").gameObject.SetActive(false);
+                this.transform.position = new UnityEngine.Vector3(0, -100, 0);
             }
 
             set = true;

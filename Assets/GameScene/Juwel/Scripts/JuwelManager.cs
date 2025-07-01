@@ -13,6 +13,11 @@ public class JuwelManager : MonoBehaviour
         instance = this;
     }
 
+    private void Start()
+    {
+        UpdateUI();
+    }
+
     private void FixedUpdate()
     {
         if (TimerGageController.Instance.LastMinite() == true)
