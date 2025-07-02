@@ -118,7 +118,7 @@ public class TitleLocalManager : MonoBehaviour
         float interval = 0;
         //ホストとして待つかどうか
         if (Random.Range(0, 2) == 0)
-            interval = (((ipAdress[3] / 10) * 10 - 10) + ipAdress[3] + 20) * 0.75f / 3;
+            interval = 8;
 
         //処理をinterval秒止める
         yield return new WaitForSeconds(interval);
@@ -149,7 +149,7 @@ public class TitleLocalManager : MonoBehaviour
         if (ipAdress4 < 0) ipAdress4 = 0;
 
         //特定の範囲のアドレスを調べて部屋があったら入る
-        for (ipAdress4 = (ipAdress[3] / 10) * 10 - 10; GetPlayerCount() < 2 &&
+        for (; GetPlayerCount() < 2 &&
              CallBacks.server == false &&
              CallBacks.client == false &&
              ipAdress4 < ipAdress[3] + 30; ipAdress4++)
