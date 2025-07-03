@@ -15,17 +15,20 @@ public class JuwelCollector : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        GameObject player = other.transform.parent.gameObject;
+        if (player.CompareTag("Player"))
         {
             Debug.Log("Gem取得！");
             // 宝石のカウントを追加
-            JuwelManager.instance.AddGem();
+            player.GetComponent<NetPlayerController>().AddGem();
 
-            //宝石を見えなくする
+            /*  以下、上別府が変更しました.
+             */
+            // 宝石が表示中なら非表示にする
             if (juwel.activeSelf)
             {
-                StartCoroutine(RespawnJuwelCoroutine());
                 juwel.SetActive(false);
+                StartCoroutine(RespawnJuwelCoroutine());
             }
         }
     }

@@ -50,8 +50,16 @@ public class SpawnJuwelManager : MonoBehaviour
 
     void UpdateUI()
     {
-        //Gems:0と表示
-        gemText.text = "Gems: " + gemCount.ToString();
+        GameObject[] players;
+        players = GameObject.FindGameObjectsWithTag("Player");
+        for (int i = 0; i < players.Length; i++)
+        {
+            if (players[i].GetComponent<NetPlayerController>().isLocalPlayer == true)
+            {
+                gemText.text = $"Gem:{players[i].GetComponent<NetPlayerController>().score}";
+                break;
+            }
+        }
     }
 
 
@@ -60,13 +68,13 @@ public class SpawnJuwelManager : MonoBehaviour
     {
         // 変数初期化
         juwelIndex = 0;
-        
+
         // 生成エリアの数繰り返し
-        for(int i = 0; i < spawnAreas.Length; i++)
+        for (int i = 0; i < spawnAreas.Length; i++)
         {
             currentArea = spawnAreas[i];
             // 生成する宝石数繰り返し
-            for(int j = 0; j < spawnCount[i]; j++)
+            for (int j = 0; j < spawnCount[i]; j++)
             {
                 //Debug.Log("生成エリア:" + i + "宝石数:" + j);
                 // 宝石生成

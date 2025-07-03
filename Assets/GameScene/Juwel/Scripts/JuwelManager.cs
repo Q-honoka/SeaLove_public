@@ -24,13 +24,7 @@ public class JuwelManager : MonoBehaviour
         {
             gemText.text = "?";
         }
-    }
-
-    public void AddGem()
-    {
-        //カウントアップ
-        gemCount++;
-        if (TimerGageController.Instance.LastMinite() == false)
+        else
             UpdateUI();
     }
 

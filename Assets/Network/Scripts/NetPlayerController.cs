@@ -15,7 +15,8 @@ public class NetPlayerController : NetworkBehaviour
 
     private void Awake()
     {
-
+        if (isLocalPlayer)
+            Init();
     }
     private void FixedUpdate()
     {
@@ -31,31 +32,38 @@ public class NetPlayerController : NetworkBehaviour
             {
                 playerId = 2;
             }
-            //タイトルシーンであればスコアを初期化
-            if (SceneManager.GetActiveScene().name == "TitleScene")
-            {
-                this.transform.position = new UnityEngine.Vector3(0, -100, 0);
-            }
-            else if (SceneManager.GetActiveScene().name == "GameScene")
-            {
-                score = 0;
-                if (playerId == 1)
-                {
-                    this.transform.position = new UnityEngine.Vector3(2, 1.5f, 0);
-                }
-                else
-                {
-                    this.transform.position = new UnityEngine.Vector3(-2, 1.5f, 0);
-                }
-                this.transform.Find("Camera").gameObject.SetActive(true);
-            }
-            else if (SceneManager.GetActiveScene().name == "ResultScene")
-            {
-                this.transform.Find("Camera").gameObject.SetActive(false);
-                this.transform.position = new UnityEngine.Vector3(0, -100, 0);
-            }
+            Init();
 
             set = true;
+        }
+    }
+
+    /// <summary>
+    /// 初期化
+    /// </summary>
+    private void Init()
+    {
+        //タイトルシーンであればスコアを初期化
+        if (SceneManager.GetActiveScene().name == "TitleScene")
+        {
+            this.transform.position = new UnityEngine.Vector3(0, -100, 0);
+        }
+        else if (SceneManager.GetActiveScene().name == "GameScene")
+        {
+            if (playerId == 1)
+            {
+                this.transform.position = new UnityEngine.Vector3(2, 1.5f, 0);
+            }
+            else
+            {
+                this.transform.position = new UnityEngine.Vector3(-2, 1.5f, 0);
+            }
+            this.transform.Find("Camera").gameObject.SetActive(true);
+        }
+        else if (SceneManager.GetActiveScene().name == "ResultScene")
+        {
+            this.transform.Find("Camera").gameObject.SetActive(false);
+            this.transform.position = new UnityEngine.Vector3(0, -100, 0);
         }
     }
 
@@ -70,5 +78,26 @@ public class NetPlayerController : NetworkBehaviour
             netLoadSceneName = sceneName;
             netInterval = interval;
         }
+    }
+
+    /// <summary>
+    /// スコアを１増やす
+    /// </summary>
+    public void AddGem()
+    {
+        //自分がクライアントであれば専用関数へ飛ぶ
+        if (playerId == 2)
+        {
+            ClientAddGem();
+            return;
+        }
+        if (isLocalPlayer)
+            score++;
+    }
+
+    [Command]
+    private void ClientAddGem()
+    {
+        score++;
     }
 }

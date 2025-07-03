@@ -10,35 +10,45 @@ public class TitleLocalManager : MonoBehaviour
     private NetworkManager netManager;
     private TelepathyTransport transport;
 
-    [SerializeField] ushort port;
+    [SerializeField] private ushort port;
+
+    [HideInInspector] public bool changingScene;
 
     int[] ipAdress = new int[4];
 
-    public static bool connectedSever;
+    private bool serching;
 
-    void Awake()
-    {
-        loadPanel = this.transform.Find("LoadPanel").gameObject;
-        loadPanel.SetActive(true);
+    //void Awake()
+    //{
+    //    loadPanel = this.transform.Find("LoadPanel").gameObject;
+    //    loadPanel.SetActive(true);
 
-        netManager = GetComponent<NetworkManager>();
-        transport = GetComponent<TelepathyTransport>();
+    //    netManager = GetComponent<NetworkManager>();
+    //    transport = GetComponent<TelepathyTransport>();
 
-        ipAdress = GetIpAdress();
-        Debug.Log($"{ipAdress[0]}.{ipAdress[1]}.{ipAdress[2]}.{ipAdress[3]}");
+    //    ipAdress = GetIpAdress();
+    //    Debug.Log($"{ipAdress[0]}.{ipAdress[1]}.{ipAdress[2]}.{ipAdress[3]}");
 
-        transport.Port = port;
+    //    transport.Port = port;
 
-        StartCoroutine(SearchRoom());
-    }
+    //    serching = true;
+    //    StartCoroutine(SearchRoom());
+    //}
 
     private void FixedUpdate()
     {
-        if (GetPlayerCount() == 2)
-        {
-            loadPanel.SetActive(false);
-            connectedSever = true;
-        }
+        //プレイヤーが２人いるかどうか(接続されているかどうか)
+        //if (GetPlayerCount() == 2)
+        //{
+        //    loadPanel.SetActive(false);
+        //    serching = false;
+        //}
+        //else if(serching == false && changingScene == false)
+        //{
+        //    loadPanel.SetActive(true);
+        //    StartCoroutine(SearchRoom());
+        //    serching = true;
+        //}
     }
 
     /// <summary>

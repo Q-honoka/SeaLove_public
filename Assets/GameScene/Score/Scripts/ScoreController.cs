@@ -1,18 +1,41 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
-public class ScoreController : SingletonMonoBehaviour<ScoreController>
+public class ScoreController : MonoBehaviour
 {
-    int[] playerScore = new int[2];
+    [SerializeField] private TextMeshProUGUI textMesh;
+    private static int totalScore;
 
-    void Start()
+    private void Start()
     {
-        
+        if(SceneManager.GetActiveScene().name == "ResultScene")
+        {
+            textMesh.text = $"Total:{totalScore}";
+        }
+    }
+    void FixedUpdate()
+    {
+        if (SceneManager.GetActiveScene().name == "GameScene")
+        {
+            totalScore = GetTotalScore();
+        }
     }
 
-    void Update()
+    /// <summary>
+    /// プレイヤーのスコアを合計で算出する
+    /// </summary>
+    int GetTotalScore()
     {
-        
+        int score = 0;
+
+        GameObject[] players;
+        players = GameObject.FindGameObjectsWithTag("Player");
+        for (int i = 0; i < players.Length; i++)
+        {
+            score += players[i].GetComponent<NetPlayerController>().score;
+        }
+
+        return score;
     }
-
-
 }

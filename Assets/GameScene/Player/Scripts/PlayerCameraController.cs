@@ -25,7 +25,7 @@ public class PlayerCameraController : MonoBehaviour
     bool CheckWall()
     {
         float dis = 1.35f;
-        int layerMask = ~(1 << 3);
+        int layerMask = (1 << 7);
 
         Ray ray = new Ray(player.transform.position, this.transform.forward * -1.25f);
         Debug.DrawRay(ray.origin, ray.direction * dis);

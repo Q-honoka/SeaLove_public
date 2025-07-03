@@ -204,12 +204,12 @@ public class LoadSceneManager : SingletonMonoBehaviour<LoadSceneManager>
     /// <param name="sceneName">ロードしたいシーンの名前</param>
     public void LoadScene(string sceneName, float interval)
     {
-        loadSceneName = sceneName;
-        intervalOfOut = interval;
-
         //自分がホストなら実行する
         if (callBack.CheckHost() == true)
         {
+            loadSceneName = sceneName;
+            intervalOfOut = interval;
+
             hostPlayer.GetComponent<NetPlayerController>().HostChangeScene(sceneName, interval);
             //フェイドアウトがオンになっていたらフェイドアウトアニメーションに映るようにする
             if (fadeOut == true)
