@@ -2,23 +2,28 @@ using UnityEngine;
 
 public class PlayerCameraController : MonoBehaviour
 {
-    private GameObject player;
+    private GameObject cameraOb;
     private Vector3 pos;
+
+    bool firstView;
 
     private void Start()
     {
-        player = this.transform.parent.gameObject;
+        cameraOb = this.transform.Find("Camera").gameObject;
     }
 
     void Update()
     {
-        if (CheckWall() == true)
+        if (firstView == false)
         {
-            this.transform.position = pos + player.transform.forward * 0.1f;
-        }
-        else
-        {
-            this.transform.localPosition = new Vector3(0, 1, -2.5f);
+            if (CheckWall() == true)
+            {
+                cameraOb.transform.position = pos + this.transform.forward * 0.1f;
+            }
+            else
+            {
+                cameraOb.transform.localPosition = new Vector3(0, 1, -2.5f);
+            }
         }
     }
 
@@ -27,7 +32,7 @@ public class PlayerCameraController : MonoBehaviour
         float dis = 1.35f;
         int layerMask = (1 << 7);
 
-        Ray ray = new Ray(player.transform.position, this.transform.forward * -1.25f);
+        Ray ray = new Ray(this.transform.position, this.transform.forward * -1.25f);
         Debug.DrawRay(ray.origin, ray.direction * dis);
         RaycastHit hit;
         if (Physics.Raycast(ray, out hit, dis, layerMask))
@@ -37,5 +42,22 @@ public class PlayerCameraController : MonoBehaviour
         }
 
         return false;
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        if (other.transform.tag == "CameraAngleChange")
+        {
+            cameraOb.transform.localPosition = new Vector3(0, 0.2f, 0.2f);
+            firstView = true;
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.transform.tag == "CameraAngleChange")
+        {
+            firstView = false;
+        }
     }
 }

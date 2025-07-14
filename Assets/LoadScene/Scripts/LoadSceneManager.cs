@@ -19,7 +19,6 @@ public class LoadSceneManager : SingletonMonoBehaviour<LoadSceneManager>
     //ネットワーク系宣言
     private GameObject hostPlayer;
     private NetPlayerController netPlayerController;
-    private NetworkManager netManager;
     private CallBacks callBack;
 
     private Image img;
@@ -49,7 +48,6 @@ public class LoadSceneManager : SingletonMonoBehaviour<LoadSceneManager>
         if (fadeIn == true)
             FadeInAnimation(intervalOfIn);
 
-        netManager = GameObject.Find("NetworkManager").GetComponent<NetworkManager>();
         callBack = GameObject.Find("NetworkManager").transform.Find("CallBack").GetComponent<CallBacks>();
     }
 
@@ -83,7 +81,7 @@ public class LoadSceneManager : SingletonMonoBehaviour<LoadSceneManager>
             FadeOutAnimation(intervalOfOut);
         }
         //シーン遷移
-        else if (loadSceneName != null)
+        else if (loadSceneName != null && callBack.CheckHost() == true)
         {
             this.transform.Find("LoadPanel").gameObject.SetActive(true);
 
@@ -171,7 +169,7 @@ public class LoadSceneManager : SingletonMonoBehaviour<LoadSceneManager>
             sl.value = progressValue;
         }
 
-        netManager.ServerChangeScene(loadSceneName);
+        NetworkManager.singleton.ServerChangeScene(loadSceneName);
 
         yield return null;
     }
@@ -202,6 +200,7 @@ public class LoadSceneManager : SingletonMonoBehaviour<LoadSceneManager>
     /// なおこの関数を使う際はCanvasを用意しておいてください
     /// </summary>
     /// <param name="sceneName">ロードしたいシーンの名前</param>
+    [Server]
     public void LoadScene(string sceneName, float interval)
     {
         //自分がホストなら実行する

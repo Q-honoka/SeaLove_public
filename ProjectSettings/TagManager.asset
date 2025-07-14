@@ -3,7 +3,13 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - Emerald
+  - Heart
+  - Diamond
+  - Amethyst
+  - CameraAngleChange
+  - JellyFish
   layers:
   - Default
   - TransparentFX

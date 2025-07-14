@@ -5,11 +5,16 @@ using UnityEngine.SceneManagement;
 public class ScoreController : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI textMesh;
+    private ModeManager modeManager;
     private static int totalScore;
+
+    public static int myScore;
+    public static int otherScore;
 
     private void Start()
     {
-        if(SceneManager.GetActiveScene().name == "ResultScene")
+        modeManager = GetComponent<ModeManager>();
+        if (SceneManager.GetActiveScene().name == "ResultScene")
         {
             textMesh.text = $"Total:{totalScore}";
         }
@@ -18,7 +23,13 @@ public class ScoreController : MonoBehaviour
     {
         if (SceneManager.GetActiveScene().name == "GameScene")
         {
-            totalScore = GetTotalScore();
+            if (modeManager.mode == (int)ModeManager.GAMEMODE.collaborationMode)
+                totalScore = GetTotalScore();
+            else if(modeManager.mode == (int)ModeManager.GAMEMODE.BattleMode)
+            {
+                myScore = GetMyScore();
+                otherScore = GetOtherScore();
+            }
         }
     }
 
@@ -34,6 +45,36 @@ public class ScoreController : MonoBehaviour
         for (int i = 0; i < players.Length; i++)
         {
             score += players[i].GetComponent<NetPlayerController>().score;
+        }
+
+        return score;
+    }
+
+    int GetMyScore()
+    {
+        int score = 0;
+
+        GameObject[] players;
+        players = GameObject.FindGameObjectsWithTag("Player");
+        for (int i = 0; i < players.Length; i++)
+        {
+            if (players[i].GetComponent<NetPlayerController>().isLocalPlayer == true)
+                score = players[i].GetComponent<NetPlayerController>().score;
+        }
+
+        return score;
+    }
+
+    int GetOtherScore()
+    {
+        int score = 0;
+
+        GameObject[] players;
+        players = GameObject.FindGameObjectsWithTag("Player");
+        for (int i = 0; i < players.Length; i++)
+        {
+            if (players[i].GetComponent<NetPlayerController>().isLocalPlayer == false)
+                score = players[i].GetComponent<NetPlayerController>().score;
         }
 
         return score;

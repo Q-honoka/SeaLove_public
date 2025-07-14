@@ -2,6 +2,8 @@ using Mirror;
 
 public class CallBacks : NetworkBehaviour
 {
+    public static CallBacks instatnce;
+
     public static bool server;
     public static bool client;
 

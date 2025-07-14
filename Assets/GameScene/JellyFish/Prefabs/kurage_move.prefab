@@ -68,6 +68,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: kurage_move
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 3ad74e24c6e79a84b86504a34d3b2eb6, type: 3}
+      propertyPath: m_TagString
+      value: JellyFish
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -78,6 +82,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3ad74e24c6e79a84b86504a34d3b2eb6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1458891960850663589}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3ad74e24c6e79a84b86504a34d3b2eb6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4136346907495920000}
   m_SourcePrefab: {fileID: 100100000, guid: 3ad74e24c6e79a84b86504a34d3b2eb6, type: 3}
 --- !u!1 &1280508300098150082 stripped
 GameObject:
@@ -103,7 +110,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 799737008159198200, guid: 3ad74e24c6e79a84b86504a34d3b2eb6, type: 3}
 --- !u!114 &1458891960850663589
@@ -119,3 +126,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   stunDuration: 3
+--- !u!95 &4136346907495920000
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1280508300098150082}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 0148ee23c9bf3d8429004361d288f7c5, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

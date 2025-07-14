@@ -1,4 +1,3 @@
-using TMPro;
 using UnityEngine;
 
 public class SpawnJuwelManager : MonoBehaviour
@@ -9,9 +8,6 @@ public class SpawnJuwelManager : MonoBehaviour
      *  TextMeshProUGUI gemText
      */
     public static SpawnJuwelManager instance;
-
-    public int gemCount = 0;
-    public TextMeshProUGUI gemText;
 
     [SerializeField, Header("生成する宝石")]
     GameObject[] juwelPrefabs;
@@ -40,28 +36,6 @@ public class SpawnJuwelManager : MonoBehaviour
     {
         instance = this;
     }
-
-    public void AddGem()
-    {
-        //カウントアップ
-        gemCount++;
-        UpdateUI();
-    }
-
-    void UpdateUI()
-    {
-        GameObject[] players;
-        players = GameObject.FindGameObjectsWithTag("Player");
-        for (int i = 0; i < players.Length; i++)
-        {
-            if (players[i].GetComponent<NetPlayerController>().isLocalPlayer == true)
-            {
-                gemText.text = $"Gem:{players[i].GetComponent<NetPlayerController>().score}";
-                break;
-            }
-        }
-    }
-
 
     // Start is called before the first frame update
     void Start()

@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &5348770114720481819
+--- !u!1001 &21776858067848232
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -82,26 +82,26 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9907cffc46e236a4e9a16e6812082502, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1731822629175676162}
+      addedObject: {fileID: 5944558518096446257}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9907cffc46e236a4e9a16e6812082502, type: 3}
       insertIndex: -1
-      addedObject: {fileID: -1782551068759511192}
+      addedObject: {fileID: 3257475563464302939}
     - targetCorrespondingSourceObject: {fileID: 4366691193120727887, guid: 9907cffc46e236a4e9a16e6812082502, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4080218330621017999}
+      addedObject: {fileID: 8279906463777124796}
   m_SourcePrefab: {fileID: 100100000, guid: 9907cffc46e236a4e9a16e6812082502, type: 3}
---- !u!1 &5114910248790851402 stripped
+--- !u!1 &904155066179023225 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9907cffc46e236a4e9a16e6812082502, type: 3}
-  m_PrefabInstance: {fileID: 5348770114720481819}
+  m_PrefabInstance: {fileID: 21776858067848232}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &1731822629175676162
+--- !u!65 &5944558518096446257
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5114910248790851402}
+  m_GameObject: {fileID: 904155066179023225}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -116,31 +116,31 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.2, y: 0.05, z: 0.2}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &-1782551068759511192
+--- !u!114 &3257475563464302939
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5114910248790851402}
+  m_GameObject: {fileID: 904155066179023225}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0f85bb5d870857142a5043482973f90c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   RespawnSeconds: 10
---- !u!1 &8548743131295277396 stripped
+--- !u!1 &4383347615832272743 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4366691193120727887, guid: 9907cffc46e236a4e9a16e6812082502, type: 3}
-  m_PrefabInstance: {fileID: 5348770114720481819}
+  m_PrefabInstance: {fileID: 21776858067848232}
   m_PrefabAsset: {fileID: 0}
---- !u!64 &4080218330621017999
+--- !u!64 &8279906463777124796
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8548743131295277396}
+  m_GameObject: {fileID: 4383347615832272743}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2

@@ -3,14 +3,13 @@ using UnityEngine;
 public class PlayerEffectController : MonoBehaviour
 {
     private Rigidbody rb;
-    private PlayerController playerController;
+    private JoyconController playerController;
     private DebugPlayerController debugPlayerController;
     [HideInInspector] public bool stun;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-        playerController = GetComponent<PlayerController>();
         debugPlayerController = GetComponent<DebugPlayerController>();
     }
 
@@ -28,9 +27,11 @@ public class PlayerEffectController : MonoBehaviour
     private System.Collections.IEnumerator StunCoroutine(float duration)
     {
         float time = 0;
-        playerController.enabled = false;
         debugPlayerController.enabled = false;
         stun = true;
+
+        Debug.Log("stun");
+
         while (time < duration)
         {
             //‚±‚±‚Åˆ—
@@ -39,7 +40,6 @@ public class PlayerEffectController : MonoBehaviour
             time += GameManager.Instance.myDeltaTime;//‚±‚±‚ÅŽžŠÔ‚ðŽæ“¾
             yield return null;//‚PƒtƒŒ[ƒ€‘Ò‚Â
         }
-        playerController.enabled = true;
         debugPlayerController.enabled = true;
         stun = false;
     }

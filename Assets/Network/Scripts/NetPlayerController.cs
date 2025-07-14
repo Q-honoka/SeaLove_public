@@ -1,5 +1,6 @@
 using Mirror;
 using UnityEngine.SceneManagement;
+using UnityEngine;
 
 public class NetPlayerController : NetworkBehaviour
 {
@@ -13,11 +14,15 @@ public class NetPlayerController : NetworkBehaviour
 
     private bool set;
 
-    private void Awake()
+    /// <summary>
+    /// クライアント接続時に呼ばれる
+    /// </summary>
+
+    public override void OnStartClient()
     {
-        if (isLocalPlayer)
-            Init();
+        Debug.Log("StartClient");
     }
+
     private void FixedUpdate()
     {
         if (set == false && isLocalPlayer)
@@ -25,17 +30,30 @@ public class NetPlayerController : NetworkBehaviour
             //自分がホストなら
             if (isServer)
             {
-                playerId = 1;
+                SvrSetPlayerId();
             }
             //クライアントなら
             else
             {
-                playerId = 2;
+                CmdSetPlayerId();
             }
+
             Init();
 
             set = true;
         }
+    }
+
+    [Server]
+    private void SvrSetPlayerId()
+    {
+        playerId = 1;
+    }    
+
+    [Command]
+    private void CmdSetPlayerId()
+    {
+        playerId = 2;
     }
 
     /// <summary>
@@ -46,24 +64,36 @@ public class NetPlayerController : NetworkBehaviour
         //タイトルシーンであればスコアを初期化
         if (SceneManager.GetActiveScene().name == "TitleScene")
         {
-            this.transform.position = new UnityEngine.Vector3(0, -100, 0);
+            this.transform.position = new Vector3(0, -100, 0);
+        }
+        else if (SceneManager.GetActiveScene().name == "TutorialScene")
+        {
+            if (playerId == 1)
+            {
+                this.transform.position = new Vector3(-0.8f, -2.25f, 0);
+            }
+            else
+            {
+                this.transform.position = new Vector3(-0.8f, -2.25f, 1.5f);
+                this.transform.rotation = Quaternion.Euler(0, 180, 0);
+            }
         }
         else if (SceneManager.GetActiveScene().name == "GameScene")
         {
             if (playerId == 1)
             {
-                this.transform.position = new UnityEngine.Vector3(2, 1.5f, 0);
+                this.transform.position = new Vector3(2, 1.5f, 0);
             }
             else
             {
-                this.transform.position = new UnityEngine.Vector3(-2, 1.5f, 0);
+                this.transform.position = new Vector3(-2, 1.5f, 0);
             }
             this.transform.Find("Camera").gameObject.SetActive(true);
         }
         else if (SceneManager.GetActiveScene().name == "ResultScene")
         {
             this.transform.Find("Camera").gameObject.SetActive(false);
-            this.transform.position = new UnityEngine.Vector3(0, -100, 0);
+            this.transform.position = new Vector3(0, -100, 0);
         }
     }
 

@@ -5,7 +5,7 @@ public class TimerGageController : SingletonMonoBehaviour<TimerGageController>
 {
     private const float timeLimit = 300;
 
-    private float t;
+    private float t = 180;
 
     /// <summary>
     /// time‚Í•b”‚Å“ü—Í‚µ‚Ä‰º‚³‚¢

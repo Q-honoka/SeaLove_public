@@ -5,8 +5,8 @@ public class JuwelManager : MonoBehaviour
 {
     public static JuwelManager instance;
 
-    public int gemCount = 0;
-    public TextMeshProUGUI gemText;
+    [SerializeField] private TextMeshProUGUI gemText;
+    [SerializeField] private TextMeshProUGUI gemText2;
 
     private void Awake()
     {
@@ -23,6 +23,7 @@ public class JuwelManager : MonoBehaviour
         if (TimerGageController.Instance.LastMinite() == true)
         {
             gemText.text = "?";
+            gemText2.text = "?";
         }
         else
             UpdateUI();
@@ -30,7 +31,15 @@ public class JuwelManager : MonoBehaviour
 
     void UpdateUI()
     {
-        //Gems:0Ç∆ï\é¶
-        gemText.text = "Gems: " + gemCount.ToString();
+        GameObject[] players;
+        players = GameObject.FindGameObjectsWithTag("Player");
+        for (int i = 0; i < players.Length; i++)
+        {
+            if (players[i].GetComponent<NetPlayerController>().isLocalPlayer == true)
+            {
+                gemText.text = $"Å~{players[i].GetComponent<NetPlayerController>().score}";
+                gemText2.text = $"Å~{players[i].GetComponent<NetPlayerController>().score}";
+            }
+        }
     }
 }

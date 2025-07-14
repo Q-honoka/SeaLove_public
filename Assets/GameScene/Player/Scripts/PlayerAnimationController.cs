@@ -1,0 +1,53 @@
+using System.Collections;
+using UnityEngine;
+
+public class PlayerAnimationController : MonoBehaviour
+{
+    Animator antor;
+
+    private void Start()
+    {
+        StartCoroutine(SetSkin());
+    }
+
+    public void Run()
+    {
+        if (antor != null)
+            antor.SetBool("Run", true);
+    }
+
+    public void Stop()
+    {
+        if (antor != null)
+            antor.SetBool("Run", false);
+    }
+
+    IEnumerator SetSkin()
+    {
+        NetPlayerController netPlayerController = GetComponent<NetPlayerController>();
+        int id = 0;
+
+        do
+        {
+            id = netPlayerController.playerId;
+            yield return null;
+        } while (id == 0);
+
+        if (id == 1)
+        {
+            this.transform.Find("LoveSkin").gameObject.SetActive(true);
+            this.transform.Find("SeaSkin").gameObject.SetActive(false);
+
+            antor = this.transform.GetChild(0).GetComponentInChildren<Animator>();
+        }
+        else if (id == 2)
+        {
+            this.transform.Find("LoveSkin").gameObject.SetActive(false);
+            this.transform.Find("SeaSkin").gameObject.SetActive(true);
+
+            antor = this.transform.GetChild(1).GetComponentInChildren<Animator>();
+        }
+
+        yield return null;
+    }
+}

@@ -4,6 +4,6 @@ public class ResultClickManager : MonoBehaviour
 {
     public void OnClickTitle()
     {
-        LoadSceneManager.Instance.LoadScene("TitleScene", 1);
+        LoadSceneManager.Instance.LoadScene("TitleScene", 1f);
     }
 }
