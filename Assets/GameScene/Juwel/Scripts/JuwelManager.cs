@@ -23,7 +23,7 @@ public class JuwelManager : MonoBehaviour
         if (TimerGageController.Instance.LastMinite() == true)
         {
             gemText.text = "?";
-            gemText2.text = "?";
+            gemText2.text = "";
         }
         else
             UpdateUI();
@@ -31,14 +31,19 @@ public class JuwelManager : MonoBehaviour
 
     void UpdateUI()
     {
+        int scoreOver = 0;
+        int scoreUnder = 0;
+
         GameObject[] players;
         players = GameObject.FindGameObjectsWithTag("Player");
         for (int i = 0; i < players.Length; i++)
         {
             if (players[i].GetComponent<NetPlayerController>().isLocalPlayer == true)
             {
-                gemText.text = $"Å~{players[i].GetComponent<NetPlayerController>().score}";
-                gemText2.text = $"Å~{players[i].GetComponent<NetPlayerController>().score}";
+                scoreOver = players[i].GetComponent<NetPlayerController>().score / 10;
+                scoreUnder = players[i].GetComponent<NetPlayerController>().score % 10;
+                gemText.text = $"Å~{scoreOver}";
+                gemText2.text = $"{scoreUnder}";
             }
         }
     }
