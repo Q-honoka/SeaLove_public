@@ -5,7 +5,7 @@ public class PlayerAnimationController : MonoBehaviour
 {
     Animator antor;
 
-    private void Start()
+    private void Awake()
     {
         StartCoroutine(SetSkin());
     }

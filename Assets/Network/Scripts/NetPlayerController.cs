@@ -23,6 +23,20 @@ public class NetPlayerController : NetworkBehaviour
         Debug.Log("StartClient");
     }
 
+    private void Start()
+    {
+        //ƒWƒ‡ƒCƒRƒ“Ú‘±‚ğØ‚é
+        if (isLocalPlayer == false)
+        {
+            GetComponent<JoyconManager>().enabled = false;
+            GetComponent<JoyconController>().enabled = false;
+            GetComponent<DebugPlayerController>().enabled = false;
+            GetComponent<PlayerEffectController>().enabled = false;
+            GetComponent<PlayerAnimationController>().enabled = false;
+            GetComponent<PlayerCameraController>().enabled = false;
+        }
+    }
+
     private void FixedUpdate()
     {
         if (set == false && isLocalPlayer)
