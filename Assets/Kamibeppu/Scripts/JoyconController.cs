@@ -281,6 +281,14 @@ public class JoyconController : MonoBehaviour
         // 進行方向を法線ベクトルで反射
         Vector3 reflectDirection = Vector3.Reflect(transform.forward, normal);
 
+        // プレイヤーとぶつかったときは少し強く弾かれる
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            Debug.Log("プレイヤーと衝突");
+            rb.AddForce(backDir * repulsiveForce * 1.5f, ForceMode.Impulse);
+            return;
+        }
+
         // 反射した方向を現在の回転に適用
         rb.AddForce(backDir * repulsiveForce, ForceMode.Impulse);
         transform.rotation = Quaternion.LookRotation(reflectDirection);
