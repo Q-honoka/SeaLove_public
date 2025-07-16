@@ -486,6 +486,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SoundManager
       objectReference: {fileID: 0}
+    - target: {fileID: 5555385672818070107, guid: d386e1f9aab69af4b86b8ab989e55fb7, type: 3}
+      propertyPath: bgmAudioSource.Array.data[0]
+      value: 
+      objectReference: {fileID: 40532350}
     - target: {fileID: 8486498800704021199, guid: d386e1f9aab69af4b86b8ab989e55fb7, type: 3}
       propertyPath: m_audioClip
       value: 
@@ -542,6 +546,11 @@ PrefabInstance:
 --- !u!82 &40532349 stripped
 AudioSource:
   m_CorrespondingSourceObject: {fileID: 8486498800704021199, guid: d386e1f9aab69af4b86b8ab989e55fb7, type: 3}
+  m_PrefabInstance: {fileID: 40532348}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &40532350 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 2601557049570203495, guid: d386e1f9aab69af4b86b8ab989e55fb7, type: 3}
   m_PrefabInstance: {fileID: 40532348}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &51363863

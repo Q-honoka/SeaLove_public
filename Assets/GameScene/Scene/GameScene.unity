@@ -4160,6 +4160,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SoundManager
       objectReference: {fileID: 0}
+    - target: {fileID: 5555385672818070107, guid: d386e1f9aab69af4b86b8ab989e55fb7, type: 3}
+      propertyPath: bgmAudioSource.Array.data[0]
+      value: 
+      objectReference: {fileID: 1685746445}
     - target: {fileID: 9051171291541223080, guid: d386e1f9aab69af4b86b8ab989e55fb7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -4205,6 +4209,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d386e1f9aab69af4b86b8ab989e55fb7, type: 3}
+--- !u!82 &1685746445 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 2601557049570203495, guid: d386e1f9aab69af4b86b8ab989e55fb7, type: 3}
+  m_PrefabInstance: {fileID: 1685746444}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1687358158
 PrefabInstance:
   m_ObjectHideFlags: 0

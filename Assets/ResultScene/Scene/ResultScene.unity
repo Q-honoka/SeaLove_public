@@ -4049,7 +4049,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22140201224811d439e972a6a2cbeed0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  se: {fileID: 0}
+  se: {fileID: 1332463310}
 --- !u!1 &708599925
 GameObject:
   m_ObjectHideFlags: 0
@@ -7971,6 +7971,11 @@ AudioSource:
 --- !u!4 &1332463309 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9051171291541223080, guid: d386e1f9aab69af4b86b8ab989e55fb7, type: 3}
+  m_PrefabInstance: {fileID: 1332463307}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &1332463310 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 8486498800704021199, guid: d386e1f9aab69af4b86b8ab989e55fb7, type: 3}
   m_PrefabInstance: {fileID: 1332463307}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1340715460
