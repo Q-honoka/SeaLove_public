@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class ResultManager : NetworkBehaviour
 {
+    [SerializeField] private AudioSource bgmWin;
+    [SerializeField] private AudioSource bgmLose;
+
     private ModeManager modeManager;
     private void Start()
     {
@@ -25,6 +28,7 @@ public class ResultManager : NetworkBehaviour
             {
                 GameObject.Find("Collabo").gameObject.SetActive(true);
                 GameObject.Find("Battle").gameObject.SetActive(false);
+                bgmWin.Play();
             }
             else if (mode == (int)ModeManager.GAMEMODE.BattleMode)
             {
@@ -39,6 +43,7 @@ public class ResultManager : NetworkBehaviour
                     battleOb.transform.Find("Lose").gameObject.SetActive(false);
 
                     StartCoroutine(SetSkin(battleOb.transform.Find("Win").gameObject));
+                    bgmWin.Play();
                 }
                 else
                 {
@@ -46,6 +51,7 @@ public class ResultManager : NetworkBehaviour
                     battleOb.transform.Find("Lose").gameObject.SetActive(true);
 
                     StartCoroutine(SetSkin(battleOb.transform.Find("Lose").gameObject));
+                    bgmLose.Play();
                 }
             }
             else
