@@ -1,13 +1,31 @@
+using Mirror;
 using System.Collections;
 using UnityEngine;
 
-public class PlayerAnimationController : MonoBehaviour
+public class PlayerAnimationController : NetworkBehaviour
 {
+    Rigidbody rb;
     Animator antor;
 
     private void Awake()
     {
         StartCoroutine(SetSkin());
+    }
+
+    private void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+    }
+
+    private void Update()
+    {
+        if (isLocalPlayer == false)
+        {
+            if (rb.velocity.magnitude != 0)
+                antor.SetBool("Run", true);
+            else
+                antor.SetBool("Run", false);
+        }
     }
 
     public void Run()

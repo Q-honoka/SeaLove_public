@@ -32,7 +32,6 @@ public class NetPlayerController : NetworkBehaviour
             GetComponent<JoyconController>().enabled = false;
             GetComponent<DebugPlayerController>().enabled = false;
             GetComponent<PlayerEffectController>().enabled = false;
-            GetComponent<PlayerAnimationController>().enabled = false;
             GetComponent<PlayerCameraController>().enabled = false;
         }
     }
