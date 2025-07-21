@@ -32,7 +32,7 @@ public class PlayerCameraController : MonoBehaviour
         float dis = 1.35f;
         int layerMask = (1 << 7);
 
-        Ray ray = new Ray(this.transform.position, this.transform.forward * -1.25f);
+        Ray ray = new Ray(this.transform.position, this.transform.forward * -1.25f + this.transform.up * 0.5f);
         Debug.DrawRay(ray.origin, ray.direction * dis);
         RaycastHit hit;
         if (Physics.Raycast(ray, out hit, dis, layerMask))
