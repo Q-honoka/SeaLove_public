@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class UIContoroller : MonoBehaviour
@@ -16,6 +17,8 @@ public class UIContoroller : MonoBehaviour
     private BUTTON_DIR buttonDir;
     [SerializeField, Header("再入力までのクール時間")]
     private float inputCooldown = 0.3f;
+    [SerializeField, Header("ボタンの長押し時間")]
+    private float longPressButtonTime = 3f;
 
     private List<Joycon> joycons;
     private Joycon joyconL;
@@ -24,6 +27,9 @@ public class UIContoroller : MonoBehaviour
     private float stickThreshold = 0.8f;    // しきい値
     private int selectButtonIndex;          // 選択中のボタン
     private float lastInputTime;            // 最後に入力された時間
+    private bool pressAButton;               // Aボタンを押したらtrue
+    private bool isSinglePress;             // 長押しか否か
+    private float longPressTimer;           // 長押しの経過時間
 
     void Start()
     {
@@ -40,7 +46,18 @@ public class UIContoroller : MonoBehaviour
         // 変数初期化
         selectButtonIndex = 0;
         buttons[selectButtonIndex].Select();
+        pressAButton = false;
+        longPressTimer = 0;
 
+        // チュートリアルシーンだったら長押しのフラグをたてる
+        if (SceneManager.GetActiveScene().name == "TutorialScene")
+        {
+            isSinglePress = false;
+        }
+        else
+        {
+            isSinglePress = true;
+        }
     }
 
     void Update()
@@ -57,11 +74,13 @@ public class UIContoroller : MonoBehaviour
         // ボタン選択
         StickInput();
 
-        // Aボタンが押されたらそのボタンの処理を実行
-        if(joyconR.GetButtonDown(Joycon.Button.DPAD_RIGHT))
+        if(isSinglePress)
         {
-            Debug.Log(buttons[selectButtonIndex] + " でAボタンが押された");
-            buttons[selectButtonIndex].onClick.Invoke();
+            SinglePress();  // 単押し
+        }
+        else
+        {
+            LongPress();    // 長押し
         }
 
         // Bボタンが押されたら
@@ -71,6 +90,9 @@ public class UIContoroller : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// スティックの値取得
+    /// </summary>
     private void StickInput()
     {
         // ボタンが１つしかないなら処理をしない
@@ -102,5 +124,51 @@ public class UIContoroller : MonoBehaviour
     private void PushBAction()
     {
         Debug.Log("キャンセル処理");
+    }
+
+    /// <summary>
+    /// Aボタンの単押し処理
+    /// </summary>
+    private void SinglePress()
+    {
+        // Aボタンが押されたらそのボタンの処理を実行
+        if (joyconR.GetButtonDown(Joycon.Button.DPAD_RIGHT))
+        {
+            Debug.Log(buttons[selectButtonIndex] + " でAボタンが押された");
+            buttons[selectButtonIndex].onClick.Invoke();
+        }
+    }
+
+    /// <summary>
+    /// Aボタンの長押し処理
+    /// </summary>
+    private void LongPress()
+    {
+        // ボタン押下で計測開始。離されたら計測終了
+        if (joyconR.GetButtonDown(Joycon.Button.DPAD_RIGHT))
+        {
+            pressAButton = true;
+        }
+        if (joyconR.GetButtonUp(Joycon.Button.DPAD_RIGHT))
+        {
+            pressAButton = false;
+        }
+
+        // 押されている間、経過時間を取得
+        if (pressAButton)
+        {
+            longPressTimer += Time.deltaTime;
+        }
+        else
+        {
+            longPressTimer = 0;
+        }
+
+        // 長押しの時間が規定時間を経過したら
+        if (longPressTimer > longPressButtonTime)
+        {
+            buttons[selectButtonIndex].onClick.Invoke();
+            longPressTimer = 0;
+        }
     }
 }
