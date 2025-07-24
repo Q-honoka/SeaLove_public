@@ -4,6 +4,10 @@ using UnityEngine;
 
 public class NetPlayerController : NetworkBehaviour
 {
+    [SyncVar] public bool ready;
+
+    [Space]
+
     [SyncVar] public bool changeScene;
     [SyncVar] public string netLoadSceneName;
     [SyncVar] public float netInterval;
@@ -142,5 +146,19 @@ public class NetPlayerController : NetworkBehaviour
     private void ClientAddGem()
     {
         score++;
+    }
+
+    public void Ready()
+    {
+        if (playerId == 1)
+            ready = true;
+        else if(playerId == 2)
+            CmdReady();
+    }
+
+    [Command]
+    private void CmdReady()
+    {
+        ready = true;
     }
 }
