@@ -1706,6 +1706,7 @@ MonoBehaviour:
   - {fileID: 51363864}
   buttonDir: 0
   inputCooldown: 0.3
+  longPressButtonTime: 3
   stickL: []
 --- !u!114 &471963302
 MonoBehaviour:

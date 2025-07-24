@@ -55,6 +55,8 @@ public class SpawnJuwelManager : MonoBehaviour
                 SpawnJuwelObject();
             }
         }
+
+
     }
 
     /// <summary>

@@ -904,14 +904,14 @@ MonoBehaviour:
   - {fileID: 870767758}
   - {fileID: 1735300468}
   - {fileID: 784673458}
-  spawnCount: 090000000500000001000000
+  spawnCount: 0a0000000500000005000000
   juwelLayerMask:
     serializedVersion: 2
     m_Bits: 64
   stageLayerMask:
     serializedVersion: 2
     m_Bits: 128
-  juwelOffset: 0.1
+  juwelOffset: 0.2
   maxRegenerate: 10
 --- !u!4 &275671397
 Transform:
