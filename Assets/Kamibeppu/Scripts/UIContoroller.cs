@@ -40,8 +40,15 @@ public class UIContoroller : MonoBehaviour
             Debug.Log("joyconが取得できない");
             return;
         }
-        joyconL = joycons.Find(j => j.isLeft);
-        joyconR = joycons.Find(j => !j.isLeft);
+
+        foreach (Joycon jc in joycons)
+        {
+            if(jc.isLeft) joyconL = jc;
+            else joyconR = jc;
+        }
+
+        //joyconL = joycons.Find(j => j.isLeft);
+        //joyconR = joycons.Find(j => !j.isLeft);
 
         // 変数初期化
         selectButtonIndex = 0;
@@ -68,8 +75,8 @@ public class UIContoroller : MonoBehaviour
             return;
         }
 
-        // スティックの傾きを取得
-        stickL = joyconL.GetStick();
+        //// スティックの傾きを取得
+        joyconL.GetStick(stickL);
 
         // ボタン選択
         StickInput();

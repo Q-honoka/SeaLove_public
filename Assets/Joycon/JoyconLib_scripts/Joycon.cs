@@ -1,8 +1,6 @@
 #define DEBUG
 
-using System.Collections;
 using System.Collections.Generic;
-using System.Runtime.InteropServices;
 using System;
 
 using System.Threading;
@@ -81,16 +79,17 @@ public class Joycon
 	private bool do_localize;
     private float filterweight;
     private const uint report_len = 49;
+    private byte[] report_buf;
     private struct Report
     {
         byte[] r;
-        System.DateTime t;
-        public Report(byte[] report, System.DateTime time)
+        DateTime t;
+        public Report(byte[] report, DateTime time)
         {
             r = report;
             t = time;
         }
-        public System.DateTime GetTime()
+        public DateTime GetTime()
         {
             return t;
         }
@@ -228,9 +227,11 @@ public class Joycon
     }
 
     // スティックの傾きの取得
-    public float[] GetStick()
+    public float[] GetStick(float[] s)
     {
-        return stick;
+        s[0] = stick[0];
+        s[1] = stick[1];
+        return s;
     }
 
     // ジャイロの取得
@@ -303,7 +304,7 @@ public class Joycon
     }
     private byte ts_en;
     private byte ts_de;
-    private System.DateTime ts_prev;
+    private DateTime ts_prev;
     private int ReceiveRaw()
     {
         if (handle == IntPtr.Zero) return -2;
@@ -314,7 +315,7 @@ public class Joycon
         {
             lock (reports)
             {
-                reports.Enqueue(new Report(raw_buf, System.DateTime.Now));
+                reports.Enqueue(new Report(raw_buf, DateTime.Now));
             }
             if (ts_en == raw_buf[1])
             {
@@ -360,7 +361,7 @@ public class Joycon
     {
         if (state > state_.NO_JOYCONS)
         {
-            byte[] report_buf = new byte[report_len];
+            //byte[] report_buf = new byte[report_len];
             while (reports.Count > 0)
             {
                 Report rep;
@@ -531,8 +532,9 @@ public class Joycon
     }
     public void Begin()
     {
-        if (PollThreadObj == null)
+        if(PollThreadObj == null)
         {
+            report_buf = new byte[report_len];  // 一度だけ初期化
             PollThreadObj = new Thread(new ThreadStart(Poll));
             PollThreadObj.Start();
         }
