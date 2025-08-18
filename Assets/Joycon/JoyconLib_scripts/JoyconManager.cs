@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System.Collections;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
 
 using UnityEngine;
@@ -10,8 +11,6 @@ public class JoyconManager: MonoBehaviour
     public bool EnableIMU = true;
     public bool EnableLocalize = true;
 
-	public bool EnableDebugLog = true;
-
 	// Different operating systems either do or don't like the trailing zero
 	private const ushort vendor_id = 0x57e;
 	private const ushort vendor_id_ = 0x057e;
@@ -21,15 +20,18 @@ public class JoyconManager: MonoBehaviour
     public List<Joycon> j; // Array of all connected Joy-Cons
     static JoyconManager instance;
 
-    public static JoyconManager Instance => instance;
+    public static JoyconManager Instance
+    {
+        get { return instance; }
+    }
 
 	void Awake()
 	{
-		if (instance != null) Destroy(gameObject);
+		//if (instance != null) Destroy(gameObject);
 		instance = this;
 		int i = 0;
 
-		j = new List<Joycon>(2);	// 2つに制限
+		j = new List<Joycon>();
 		bool isLeft = false;
 		HIDapi.hid_init();
 
@@ -42,7 +44,7 @@ public class JoyconManager: MonoBehaviour
 			if (ptr == IntPtr.Zero)
 			{
 				HIDapi.hid_free_enumeration(ptr);
-                if (EnableDebugLog) Debug.Log("No Joy-Cons found!");
+				Debug.Log("No Joy-Cons found!");
 			}
 		}
 		hid_device_info enumerate;
@@ -56,16 +58,16 @@ public class JoyconManager: MonoBehaviour
 				if (enumerate.product_id == product_l)
 				{
 					isLeft = true;
-                    if (EnableDebugLog) Debug.Log("Left Joy-Con connected.");
+					Debug.Log("Left Joy-Con connected.");
 				}
 				else if (enumerate.product_id == product_r)
 				{
 					isLeft = false;
-                    if (EnableDebugLog) Debug.Log("Right Joy-Con connected.");
+					Debug.Log("Right Joy-Con connected.");
 				}
 				else
 				{
-                    if (EnableDebugLog) Debug.Log("Non Joy-Con input device skipped.");
+					Debug.Log("Non Joy-Con input device skipped.");
 				}
 				IntPtr handle = HIDapi.hid_open_path(enumerate.path);
 				HIDapi.hid_set_nonblocking(handle, 1);

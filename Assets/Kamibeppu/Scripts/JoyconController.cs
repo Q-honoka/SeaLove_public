@@ -6,8 +6,6 @@ using UnityEngine;
 
 public class JoyconController : MonoBehaviour
 {
-    public bool EnableDebugLog = true;
-
     [SerializeField, Header("joyconのエラーを表示するテキスト")]
     private TextMeshProUGUI logText;
     [SerializeField, Header("自動回転するヨーのしきい値（度）")]
@@ -53,9 +51,6 @@ public class JoyconController : MonoBehaviour
 
     /* アニメーションに使用している変数 */
     private Animator playerAnimator;
-    private static readonly int TurnRightHash = Animator.StringToHash("TurnRight");
-    private static readonly int TurnLeftHash = Animator.StringToHash("TurnLeft");
-    private static readonly int IsSwimHash = Animator.StringToHash("IsSwim");
 
     /* 再接続に使用している変数 */
     private float timer = 0;        // 経過時間
@@ -67,7 +62,7 @@ public class JoyconController : MonoBehaviour
         joycons = JoyconManager.Instance.j;
         if (joycons == null || joycons.Count <= 0)
         {
-            if(EnableDebugLog) Debug.Log("joyconが取得できない");
+            Debug.Log("joyconが取得できない");
             Reconnect();
             return;
         }
@@ -77,7 +72,7 @@ public class JoyconController : MonoBehaviour
         // 変数初期化
         if(logText == null)
         {
-            if (EnableDebugLog) Debug.Log("TextMeshProが入ってない");
+            Debug.Log("TextMeshProが入ってない");
         }
         logText.enabled = false;
 
@@ -100,7 +95,7 @@ public class JoyconController : MonoBehaviour
 
         if (joyconR == null || joyconL == null)
         {
-            if (EnableDebugLog) Debug.Log("左右のjoyconが接続されていない");
+            Debug.Log("左右のjoyconが接続されていない");
             Reconnect();
             return;
         }
@@ -108,7 +103,7 @@ public class JoyconController : MonoBehaviour
         // 定期的に接続をチェックする
         if (timer > checkTime)
         {
-            if (EnableDebugLog) Debug.Log("接続チェック");
+            Debug.Log("接続チェック");
             Reconnect();
             timer = 0;
         }
@@ -116,7 +111,7 @@ public class JoyconController : MonoBehaviour
         // デバッグ用：Fキーでjoyconの接続を切断する
         if (Input.GetKeyDown(KeyCode.F))
         {
-            if (EnableDebugLog) Debug.Log("デバッグ用：joyconの接続を切断");
+            Debug.Log("デバッグ用：joyconの接続を切断");
             if (joyconL != null) joyconL.Detach();
             if (joyconR != null) joyconR.Detach();
             joyconL = null;
@@ -147,8 +142,8 @@ public class JoyconController : MonoBehaviour
             yaw += autoRotateSpeed * Time.deltaTime;
             currentRightYawThreshold += autoRotateSpeed * Time.deltaTime;
             currentLeftYawThreshold += autoRotateSpeed * Time.deltaTime;
-            if (EnableDebugLog) Debug.Log("右に曲がる");
-            playerAnimator.SetTrigger(TurnRightHash);    // 右に曲がるアニメーション
+            Debug.Log("右に曲がる");
+            playerAnimator.SetTrigger("TurnRight");    // 右に曲がるアニメーション
         }
         // 左向きならさらに左へ回転(徐々にしきい値を下げていく)
         else if (isGyroStill && relativeYaw < currentLeftYawThreshold)
@@ -156,8 +151,8 @@ public class JoyconController : MonoBehaviour
             yaw -= autoRotateSpeed * Time.deltaTime;
             currentRightYawThreshold -= autoRotateSpeed * Time.deltaTime;
             currentLeftYawThreshold -= autoRotateSpeed * Time.deltaTime;
-            if (EnableDebugLog) Debug.Log("左に曲がる");
-            playerAnimator.SetTrigger(TurnLeftHash);  // 左に曲がるアニメーション
+            Debug.Log("左に曲がる");
+            playerAnimator.SetTrigger("TurnLeft");  // 左に曲がるアニメーション
         }
 
         CubeMove();
@@ -266,8 +261,8 @@ public class JoyconController : MonoBehaviour
         // 初めて泳いだときのみ実行
         if (isMove && !playerAnimator.GetBool("IsSwim"))
         {
-            if (EnableDebugLog) Debug.Log("泳ぐ");
-            playerAnimator.SetBool(IsSwimHash, true);     // 泳ぐアニメーション
+            Debug.Log("泳ぐ");
+            playerAnimator.SetBool("IsSwim", true);     // 泳ぐアニメーション
         }
 
     }
@@ -289,7 +284,7 @@ public class JoyconController : MonoBehaviour
         // プレイヤーとぶつかったときは少し強く弾かれる
         if (collision.gameObject.CompareTag("Player"))
         {
-            if (EnableDebugLog) Debug.Log("プレイヤーと衝突");
+            Debug.Log("プレイヤーと衝突");
             rb.AddForce(backDir * repulsiveForce * 1.5f, ForceMode.Impulse);
             return;
         }
@@ -306,10 +301,10 @@ public class JoyconController : MonoBehaviour
     {
         if (joyconL != null && joyconR != null)
         {
-            if (EnableDebugLog) Debug.Log("接続済み");
+            Debug.Log("接続済み");
             return;
         }
-        if (EnableDebugLog) Debug.Log("再接続");
+        Debug.Log("再接続");
 
         // すべてのjoyconの接続を切る(重複を防ぐため)
         foreach (Joycon jc in JoyconManager.Instance.j)
@@ -350,20 +345,15 @@ public class JoyconController : MonoBehaviour
 
         // 左右のjoyconの取得
         joycons = JoyconManager.Instance.j;
-        foreach (Joycon jc in joycons)
-        {
-            if(jc.isLeft) joyconL = jc;
-            else joyconR = jc;
-        }
-        //joyconL = joycons.Find(j => j.isLeft);
-        //joyconR = joycons.Find(j => !j.isLeft);
+        joyconL = joycons.Find(j => j.isLeft);
+        joyconR = joycons.Find(j => !j.isLeft);
 
         // 左右のjoyconの取得が出来たかチェック
         if (joyconL != null && joyconR != null)
         {
-            if (EnableDebugLog) Debug.Log("左右のjoycon取得");
+            Debug.Log("左右のjoycon取得");
             return;
         }
-        if (EnableDebugLog) Debug.Log("接続失敗");
+        Debug.Log("接続失敗");
     }
 }
