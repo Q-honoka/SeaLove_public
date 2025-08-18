@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 870521055600750009}
   - component: {fileID: 2506109713057986790}
   - component: {fileID: 1284717542517097374}
+  - component: {fileID: -8418677640969486693}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -138,6 +139,7 @@ MonoBehaviour:
   syncDirection: 0
   syncMode: 0
   syncInterval: 0
+  ready: 0
   changeScene: 0
   netLoadSceneName: 
   netInterval: 0
@@ -229,6 +231,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b91946ccab843c645a16b3f061af50b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+--- !u!114 &-8418677640969486693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 263082010370766361}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975f289aab44c314fac0473bfe4fc444, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gyro: {x: 0, y: 0, z: 0}
 --- !u!1 &1420432487939195668
 GameObject:
   m_ObjectHideFlags: 0
