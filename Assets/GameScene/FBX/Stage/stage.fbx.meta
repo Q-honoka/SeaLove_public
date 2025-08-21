@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 0191d66f253a00f40b7d6bfafe40481e
+guid: d08edd83a065e2445aed5985e1567c76
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -7,13 +7,18 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: aiStandardSurface4
-    second: {fileID: 2100000, guid: 96466fbff28fee146adc9a087ffb2c71, type: 2}
+      name: stage_dai1
+    second: {fileID: 2100000, guid: 91bc913a0d8068d459a37d882e0b225d, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: aiStandardSurface5
-    second: {fileID: 2100000, guid: 98f09f61042bd7d4b86ec2d73722ed4c, type: 2}
+      name: stage_mon1
+    second: {fileID: 2100000, guid: fac49c6461c321c41a5b44dbbb994b91, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: stage_tuti1
+    second: {fileID: 2100000, guid: 9806c23f8b393744e904c28c2e0e5d4d, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
