@@ -49,8 +49,8 @@ public class JoyconController : MonoBehaviour
     private int currentCount;   // 現在の測定回数
     private float oldAccY;      // ひとつ前の測定値
 
-    /* アニメーションに使用している変数 */
-    private Animator playerAnimator;
+    ///* アニメーションに使用している変数 */
+    //private Animator playerAnimator;
 
     /* 再接続に使用している変数 */
     private float timer = 0;        // 経過時間
@@ -85,7 +85,7 @@ public class JoyconController : MonoBehaviour
         accY = new float[inputCount];
         currentCount = 0;
 
-        playerAnimator = GetComponent<Animator>();
+        //playerAnimator = GetComponent<Animator>();
     }
 
     // Update is called once per frame
@@ -142,8 +142,8 @@ public class JoyconController : MonoBehaviour
             yaw += autoRotateSpeed * Time.deltaTime;
             currentRightYawThreshold += autoRotateSpeed * Time.deltaTime;
             currentLeftYawThreshold += autoRotateSpeed * Time.deltaTime;
-            Debug.Log("右に曲がる");
-            playerAnimator.SetTrigger("TurnRight");    // 右に曲がるアニメーション
+            //Debug.Log("右に曲がる");
+            //playerAnimator.SetTrigger("TurnRight");    // 右に曲がるアニメーション
         }
         // 左向きならさらに左へ回転(徐々にしきい値を下げていく)
         else if (isGyroStill && relativeYaw < currentLeftYawThreshold)
@@ -151,8 +151,8 @@ public class JoyconController : MonoBehaviour
             yaw -= autoRotateSpeed * Time.deltaTime;
             currentRightYawThreshold -= autoRotateSpeed * Time.deltaTime;
             currentLeftYawThreshold -= autoRotateSpeed * Time.deltaTime;
-            Debug.Log("左に曲がる");
-            playerAnimator.SetTrigger("TurnLeft");  // 左に曲がるアニメーション
+            //Debug.Log("左に曲がる");
+            //playerAnimator.SetTrigger("TurnLeft");  // 左に曲がるアニメーション
         }
 
         CubeMove();
@@ -258,12 +258,12 @@ public class JoyconController : MonoBehaviour
             rb.AddForce(transform.forward * moveSpeed * Time.deltaTime);
         }
 
-        // 初めて泳いだときのみ実行
-        if (isMove && !playerAnimator.GetBool("IsSwim"))
-        {
-            Debug.Log("泳ぐ");
-            playerAnimator.SetBool("IsSwim", true);     // 泳ぐアニメーション
-        }
+        //// 初めて泳いだときのみ実行
+        //if (isMove && !playerAnimator.GetBool("IsSwim"))
+        //{
+        //    Debug.Log("泳ぐ");
+        //    playerAnimator.SetBool("IsSwim", true);     // 泳ぐアニメーション
+        //}
 
     }
 

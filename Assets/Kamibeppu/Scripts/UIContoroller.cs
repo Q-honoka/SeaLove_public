@@ -19,17 +19,21 @@ public class UIContoroller : MonoBehaviour
     private float inputCooldown = 0.3f;
     [SerializeField, Header("ボタンの長押し時間")]
     private float longPressButtonTime = 3f;
+    [SerializeField, Header("入力開始までの時間")]
+    private float startInputTime = 0.3f;
 
     private List<Joycon> joycons;
     private Joycon joyconL;
     private Joycon joyconR;
     public float[] stickL;                  // 左スティックの値
     private float stickThreshold = 0.8f;    // しきい値
+    private int preSelectButtonIndex;       // １つ前に選択されたボタン
     private int selectButtonIndex;          // 選択中のボタン
     private float lastInputTime;            // 最後に入力された時間
     private bool pressAButton;               // Aボタンを押したらtrue
     private bool isSinglePress;             // 長押しか否か
     private float longPressTimer;           // 長押しの経過時間
+    private float timer;        // 経過時間
 
     void Start()
     {
@@ -40,10 +44,17 @@ public class UIContoroller : MonoBehaviour
             Debug.Log("joyconが取得できない");
             return;
         }
-        joyconL = joycons.Find(j => j.isLeft);
-        joyconR = joycons.Find(j => !j.isLeft);
+        //joyconL = joycons.Find(j => j.isLeft);
+        //joyconR = joycons.Find(j => !j.isLeft);
+
+        foreach(Joycon jc in joycons)
+        {
+            if (jc.isLeft) joyconL = jc;
+            else joyconR = jc;
+        }
 
         // 変数初期化
+        preSelectButtonIndex = 0;
         selectButtonIndex = 0;
         buttons[selectButtonIndex].Select();
         pressAButton = false;
@@ -62,6 +73,11 @@ public class UIContoroller : MonoBehaviour
 
     void Update()
     {
+        //// 入力開始時間まで入力できない
+        //timer += Time.deltaTime;
+        //if (timer < startInputTime)
+        //    return;
+
         if(joyconL == null || joyconR == null)
         {
             Debug.Log("接続されていない");
@@ -112,6 +128,14 @@ public class UIContoroller : MonoBehaviour
             selectButtonIndex--;
             lastInputTime = Time.time;
         }
+
+        //// ボタンの選択処理(直前に選択していたインデックスと異なる場合、更新処理をする)
+        //if(preSelectButtonIndex != selectButtonIndex)
+        //{
+        //    selectButtonIndex = Mathf.Clamp(selectButtonIndex, 0, buttons.Length - 1);
+        //    buttons[selectButtonIndex].Select();
+        //    preSelectButtonIndex = selectButtonIndex;
+        //}
 
         // ボタンの選択処理
         selectButtonIndex = Mathf.Clamp(selectButtonIndex, 0, buttons.Length - 1);

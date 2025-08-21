@@ -1,10 +1,7 @@
 #define DEBUG
 
-using System.Collections;
 using System.Collections.Generic;
-using System.Runtime.InteropServices;
 using System;
-
 using System.Threading;
 using UnityEngine;
 
@@ -81,16 +78,17 @@ public class Joycon
 	private bool do_localize;
     private float filterweight;
     private const uint report_len = 49;
+    private byte[] report_buf;
     private struct Report
     {
         byte[] r;
-        System.DateTime t;
-        public Report(byte[] report, System.DateTime time)
+        DateTime t;
+        public Report(byte[] report, DateTime time)
         {
             r = report;
             t = time;
         }
-        public System.DateTime GetTime()
+        public DateTime GetTime()
         {
             return t;
         }
@@ -228,20 +226,26 @@ public class Joycon
     }
 
     // スティックの傾きの取得
-    public float[] GetStick()
+    public float[] GetStick(/*float[] s*/)
     {
+        //s = stick;
+        //return s;
         return stick;
     }
 
     // ジャイロの取得
-    public Vector3 GetGyro()
+    public Vector3 GetGyro(/*Vector3 v*/)
     {
+        //v = gyr_g;
+        //return v;
         return gyr_g;
     }
 
     // 加速度の取得
-    public Vector3 GetAccel()
+    public Vector3 GetAccel(/*Vector3 a*/)
     {
+        //a = acc_g;
+        //return a;
         return acc_g;
     }
 
@@ -303,7 +307,7 @@ public class Joycon
     }
     private byte ts_en;
     private byte ts_de;
-    private System.DateTime ts_prev;
+    private DateTime ts_prev;
     private int ReceiveRaw()
     {
         if (handle == IntPtr.Zero) return -2;
@@ -314,7 +318,7 @@ public class Joycon
         {
             lock (reports)
             {
-                reports.Enqueue(new Report(raw_buf, System.DateTime.Now));
+                reports.Enqueue(new Report(raw_buf, DateTime.Now));
             }
             if (ts_en == raw_buf[1])
             {
@@ -533,6 +537,7 @@ public class Joycon
     {
         if (PollThreadObj == null)
         {
+            //report_buf = new byte[report_len];
             PollThreadObj = new Thread(new ThreadStart(Poll));
             PollThreadObj.Start();
         }

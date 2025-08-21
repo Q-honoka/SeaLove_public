@@ -1,7 +1,7 @@
 using Mirror;
 using UnityEditor.Rendering;
 using UnityEngine;
-using static UnityEditor.PlayerSettings;
+//using static UnityEditor.PlayerSettings;
 
 public class TutorialCameraController : MonoBehaviour
 {
