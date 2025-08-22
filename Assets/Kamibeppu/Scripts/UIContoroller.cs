@@ -44,14 +44,14 @@ public class UIContoroller : MonoBehaviour
             Debug.Log("joyconÇ™éÊìæÇ≈Ç´Ç»Ç¢");
             return;
         }
-        //joyconL = joycons.Find(j => j.isLeft);
-        //joyconR = joycons.Find(j => !j.isLeft);
+        joyconL = joycons.Find(j => j.isLeft);
+        joyconR = joycons.Find(j => !j.isLeft);
 
-        foreach(Joycon jc in joycons)
-        {
-            if (jc.isLeft) joyconL = jc;
-            else joyconR = jc;
-        }
+        //foreach(Joycon jc in joycons)
+        //{
+        //    if (jc.isLeft) joyconL = jc;
+        //    else joyconR = jc;
+        //}
 
         // ïœêîèâä˙âª
         preSelectButtonIndex = 0;

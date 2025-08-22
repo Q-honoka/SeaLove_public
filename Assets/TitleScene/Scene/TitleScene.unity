@@ -656,6 +656,7 @@ MonoBehaviour:
   buttonDir: 0
   inputCooldown: 0.3
   longPressButtonTime: 3
+  startInputTime: 0.3
   stickL: []
 --- !u!114 &1304509488
 MonoBehaviour:

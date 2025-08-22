@@ -364,7 +364,7 @@ public class Joycon
     {
         if (state > state_.NO_JOYCONS)
         {
-            byte[] report_buf = new byte[report_len];
+            //byte[] report_buf = new byte[report_len];
             while (reports.Count > 0)
             {
                 Report rep;
@@ -537,7 +537,7 @@ public class Joycon
     {
         if (PollThreadObj == null)
         {
-            //report_buf = new byte[report_len];
+            report_buf = new byte[report_len];
             PollThreadObj = new Thread(new ThreadStart(Poll));
             PollThreadObj.Start();
         }

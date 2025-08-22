@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using System.Runtime.InteropServices;
-
 using UnityEngine;
 using System;
 public class JoyconManager: MonoBehaviour
@@ -30,7 +29,8 @@ public class JoyconManager: MonoBehaviour
 		instance = this;
 		int i = 0;
 
-		j = new List<Joycon>();
+		//j = new List<Joycon>();
+		j = new List<Joycon>(2);	// 2つ以上のjoyconは使えない
 		bool isLeft = false;
 		HIDapi.hid_init();
 
