@@ -1,11 +1,13 @@
+using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
     /* エディタから変更可能な値 */
     public float sensitivity = 100f;    // 感度
-    public float autoRotSpeed = 3f;     // 自動回転速度
+    public float autoRotSpeed = 1f;     // 自動回転速度
     public float moveForce = 1.0f;      // 移動速度
     public float maxMoveForce = 3.0f;   // 最高速度
     public float minMoveSpeed = 1.0f;   // 最低速度
@@ -74,14 +76,16 @@ public class PlayerController : MonoBehaviour
         if(joyconL == null || joyconR == null)
         {
             //Debug.LogWarning("joyconが接続されていない");
+            if (Reconnect())  Debug.Log("成功");
+            else Debug.Log("失敗");
             return;
         }
 
-        InputData();    // Joyconからデータを取得
+        InputData();
 
-        PlayerRotate(); // プレイヤーの回転
+        PlayerRotate();
 
-        PlayerMove();   // プレイヤーの移動
+        //PlayerMove();
     }
 
     /// <summary>
@@ -143,7 +147,7 @@ public class PlayerController : MonoBehaviour
     private void AutoRotation()
     {
         // 右に自動回転
-        if(currRot.y >= autoRotThreshouldR)
+        if(currRot.y >= autoRotThreshouldR && !isAutoRotL)
         {
             isAutoRotR = true;
             if (currRot.y <= preRot.y)  // ひとつ前の回転のほうがプラスだったら
@@ -160,7 +164,7 @@ public class PlayerController : MonoBehaviour
         }
 
         // 左に自動回転
-        if (currRot.y <= autoRotThreshouldL)
+        if (currRot.y <= autoRotThreshouldL && !isAutoRotR)
         {
             isAutoRotL = true;
             if (currRot.y <= preRot.y)  // ひとつ前の回転のほうがマイナスだったら
@@ -236,5 +240,75 @@ public class PlayerController : MonoBehaviour
             rb.AddForce(forwardForce, ForceMode.Impulse);
             isRun = true;
         }
+    }
+
+    /// <summary>
+    /// 再接続処理
+    /// </summary>
+    /// <returns></returns>
+    private bool Reconnect()
+    {
+        // joyconの接続状態を確認
+        if (joyconL != null && joyconR != null)
+        {
+            return true;    // 接続されているなら処理を終える
+        }
+
+        foreach(Joycon jc in JoyconManager.Instance.j)
+        {
+            jc.Detach();
+        }
+        JoyconManager.Instance.j.Clear();
+        joyconL = null;
+        joyconR = null;
+
+        ushort vendorID = 0x057E;         // ベンダーID
+        ushort[] productIDs = { 0x2006, 0x2007 }; // Joycon左: 0x2006、Joycon右: 0x2007
+
+        // デバイスの数
+        foreach (ushort pid in productIDs)
+        {
+            // 接続されているデバイス一覧の取得
+            IntPtr list = HIDapi.hid_enumerate(vendorID, pid);
+            // すべてのデバイスを走査
+            while (list != IntPtr.Zero)
+            {
+                hid_device_info info = Marshal.PtrToStructure<hid_device_info>(list);
+
+                IntPtr handle = HIDapi.hid_open_path(info.path);
+                if (handle != IntPtr.Zero)
+                {
+                    bool isLeft = (info.product_id == 0x2006);  // 左のjoyconを取得
+                    // joyconインスタンスの生成・接続
+                    Joycon jc = new Joycon(handle, imu: true, localize: false, alpha: 0.5f, left: isLeft);
+                    jc.Attach();
+                    jc.Begin();
+                    JoyconManager.Instance.j.Add(jc);
+                }
+
+                list = info.next;
+            }
+        }
+
+        // 左右のjoyconに接続
+        joycons = JoyconManager.Instance.j;
+        for(int i = 0; i < joycons.Count; i++)
+        {
+            if (joycons[i].isLeft) joyconL = joycons[i];
+            else joyconR = joycons[i];
+        }
+
+        if (joyconL != null && joyconR != null) return true;        // 成功
+        else return false;      // 失敗
+    }
+
+
+    /// <summary>
+    /// 自動移動のオンオフ切り替え関数
+    /// </summary>
+    /// <param name="flag"></param>
+    public void ChangeIsAutoRun(bool flag)
+    {
+        isAutoRun = flag;
     }
 }
