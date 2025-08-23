@@ -1,13 +1,18 @@
+using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
     /* エディタから変更可能な値 */
     public float sensitivity = 100f;    // 感度
-    //public float autoRotSpeed = 3f;   // 自動回転速度
+    public float autoRotSpeed = 1f;     // 自動回転速度
     public float moveForce = 1.0f;      // 移動速度
-    public float maxMoveForce = 3.0f;
+    public float maxMoveForce = 3.0f;   // 最高速度
+    public float minMoveSpeed = 1.0f;   // 最低速度
+    public bool isAutoRun = true;       // 自動移動フラグ
+    public float autoRunThreshould = 1.0f;  // 自動移動のしきい値
 
     private List<Joycon> joycons;
     private Joycon joyconR;
@@ -17,25 +22,29 @@ public class PlayerController : MonoBehaviour
     private float pitchThreshould = 45f;     // 上下の回転角度のしきい値
     private float gyroMinThreshould = 0.001f;    // ジャイロの下限値
     private float gyroMaxThreshould = 5f;        // ジャイロの上限値
-    //private float autoRotThreshouldR = 40f;   // 自動回転のしきい値
-    //private float autoRotThreshouldL = -40f;   // 自動回転のしきい値
+    private const float autoRotationThreshouldR = 30f;   // 自動回転のしきい値
+    private float autoRotThreshouldR = 0.0f;
+    private const float autoRotationThreshouldL = -30f;   // 自動回転のしきい値
+    private float autoRotThreshouldL = 0.0f;
     private Vector3 gyro = Vector3.zero;    // ジャイロ値
     private float gyroZ = 0f;        // ジャイロZ
     private float gyroY = 0f;        // ジャイロY
     private float pitch = 0f;        // ピッチ（上下）
     private float yaw = 0f;          // ヨー（左右）
     private Vector3 currRot = Vector3.zero;    // 現在の回転値
-    //private bool isAutoRotR = false;    // 自動回転フラグ(右回転)
-    //private bool isAutoRotL = false;    // 自動回転フラグ(左回転)
+    private Vector3 preRot = Vector3.zero;      // ひとつ前の回転値
+    private bool isAutoRotR = false;    // 自動回転フラグ(右回転)
+    private bool isAutoRotL = false;    // 自動回転フラグ(左回転)
 
     /* 移動処理に使用する変数 */
-    public float moveThreshould = 2f;
-    public float checkInterval = 0.2f;
-    private Rigidbody rb;
-    private float accY;
-    private float timer = 0f;
-    private float maxAcc = float.MinValue;
-    private float minAcc = float.MaxValue;
+    public float moveThreshould = 2f;       // 移動するしきい値
+    public float checkInterval = 0.2f;      // 移動の検知の間隔
+    private Rigidbody rb;   // Rigidbody
+    private float accY;     // 加速度Y
+    private float timer = 0f;   // 経過時間
+    private float maxAcc = float.MinValue;  // 加速度の最大値
+    private float minAcc = float.MaxValue;  // 加速度の最低値
+    private bool isRun = false;     // 加速しているかどうか
 
     void Start()
     {
@@ -48,13 +57,17 @@ public class PlayerController : MonoBehaviour
         }
 
         // 左右のjoyconの取得
-        foreach(Joycon jc in joycons)
+        for(int i = 0; i < joycons.Count; i++)
         {
-            if(jc.isLeft) joyconL = jc;
-            else joyconR = jc;
+            if (joycons[i].isLeft) joyconL = joycons[i];
+            else joyconR = joycons[i];
         }
 
-        //autoRotSpeed = Time.deltaTime * sensitivity;
+        /* 変数初期化 */
+        autoRotSpeed = autoRotSpeed * Time.deltaTime * sensitivity;
+        autoRotThreshouldR = autoRotationThreshouldR;
+        autoRotThreshouldL = autoRotationThreshouldL;
+        preRot = currRot;
         rb = GetComponent<Rigidbody>();
     }
 
@@ -63,14 +76,16 @@ public class PlayerController : MonoBehaviour
         if(joyconL == null || joyconR == null)
         {
             //Debug.LogWarning("joyconが接続されていない");
+            if (Reconnect())  Debug.Log("成功");
+            else Debug.Log("失敗");
             return;
         }
 
-        InputData();    // Joyconからデータを取得
+        InputData();
 
-        PlayerRotate(); // プレイヤーの回転
+        PlayerRotate();
 
-        PlayerMove();   // プレイヤーの移動
+        //PlayerMove();
     }
 
     /// <summary>
@@ -91,6 +106,8 @@ public class PlayerController : MonoBehaviour
         gyroY = gyro.y;
 
         /* 加速度 */
+        if (isRun && isAutoRun)     // 自動移動の場合は加速度の取得をしない
+            return;
         accY = joyconR.GetAccel().y;
         if(accY > maxAcc) maxAcc = accY;
         if(accY < minAcc) minAcc = accY;
@@ -101,6 +118,8 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void PlayerRotate()
     {
+        preRot = currRot;   // 回転処理前の回転を保存
+
         pitch = gyroZ * Time.deltaTime * sensitivity;   // 上下
         yaw = gyroY * Time.deltaTime * sensitivity;     // 左右
 
@@ -116,7 +135,7 @@ public class PlayerController : MonoBehaviour
         currRot.y += yaw;
 
         // 自動回転処理
-        //AutoRotation();
+        AutoRotation();
 
         transform.rotation = Quaternion.Euler(currRot);     // 回転を適用
         //Debug.Log("回転後" + currRot);
@@ -125,54 +144,61 @@ public class PlayerController : MonoBehaviour
     /// <summary>
     /// 自動回転処理
     /// </summary>
-    //private void AutoRotation()
-    //{
-    //    //if (!isAutoRotR && !isAutoRotL)
-    //    //    return;
+    private void AutoRotation()
+    {
+        // 右に自動回転
+        if(currRot.y >= autoRotThreshouldR && !isAutoRotL)
+        {
+            isAutoRotR = true;
+            if (currRot.y <= preRot.y)  // ひとつ前の回転のほうがプラスだったら
+            {
+                isAutoRotR = false;
+                // 基準値の更新
+                autoRotThreshouldR = (currRot.y + autoRotationThreshouldR + 360) % 360;
+                autoRotThreshouldL = (currRot.y - autoRotationThreshouldL + 360) % 360;
+            }
+            else
+            {
+                currRot.y += autoRotSpeed;
+            }
+        }
 
-    //    if (!isAutoRotR && currRot.y > 30f)     // 右回転スタート
-    //    {
-    //        isAutoRotR = true;
-    //        autoRotThreshouldR = currRot.y;
-    //    }
-
-    //    if (!isAutoRotL && currRot.y < 330f)     // 左回転スタート
-    //    {
-    //        isAutoRotL = true;
-    //        autoRotThreshouldL = currRot.y;
-    //    }
-
-    //    if (isAutoRotR)     // 右の自動回転
-    //    {
-    //        currRot.y += autoRotSpeed;
-    //        autoRotThreshouldR += autoRotSpeed;
-
-    //        if (gyroY < 0f)
-    //        {
-    //            isAutoRotR = false;
-    //        }
-    //    }
-
-    //    if (isAutoRotL)     // 左の自動回転
-    //    {
-    //        currRot.y -= autoRotSpeed;
-    //        autoRotThreshouldL -= autoRotSpeed;
-
-    //        if (gyroY > 0f)
-    //        {
-    //            isAutoRotL = false;
-    //        }
-    //    }
-
-    //    // 0～360度に直す
-    //    currRot.y = (currRot.y + 360f) % 360f;
-    //}
+        // 左に自動回転
+        if (currRot.y <= autoRotThreshouldL && !isAutoRotR)
+        {
+            isAutoRotL = true;
+            if (currRot.y <= preRot.y)  // ひとつ前の回転のほうがマイナスだったら
+            {
+                isAutoRotL = false;
+                // 基準値の更新
+                autoRotThreshouldR = (currRot.y + autoRotationThreshouldR + 360) % 360;
+                autoRotThreshouldL = (currRot.y - autoRotationThreshouldL + 360) % 360;
+            }
+            else
+            {
+                currRot.y -= autoRotSpeed;
+            }
+        }
+    }
 
     /// <summary>
     /// プレイヤーの移動関数
     /// </summary>
     private void PlayerMove()
     {
+        // 自動移動オン
+        if(isRun && isAutoRun)
+        {
+            if(rb.velocity.magnitude > autoRunThreshould)
+            {
+                MoveForward();  // 前進
+            }
+
+            return;     // 自動移動処理終了
+        }
+
+
+        // 自動移動オフ
         timer += Time.deltaTime;    // 経過時間計測
 
         if(timer >= checkInterval)
@@ -187,6 +213,12 @@ public class PlayerController : MonoBehaviour
             timer = 0;
             maxAcc = float.MinValue;
             minAcc = float.MaxValue;
+        }
+
+        // 速度がしきい値を下回ったら加速していない
+        if(rb.velocity.magnitude < minMoveSpeed)
+        {
+            isRun = false;
         }
     }
 
@@ -206,6 +238,77 @@ public class PlayerController : MonoBehaviour
         if(forwardSpeed < maxMoveForce)
         {
             rb.AddForce(forwardForce, ForceMode.Impulse);
+            isRun = true;
         }
+    }
+
+    /// <summary>
+    /// 再接続処理
+    /// </summary>
+    /// <returns></returns>
+    private bool Reconnect()
+    {
+        // joyconの接続状態を確認
+        if (joyconL != null && joyconR != null)
+        {
+            return true;    // 接続されているなら処理を終える
+        }
+
+        foreach(Joycon jc in JoyconManager.Instance.j)
+        {
+            jc.Detach();
+        }
+        JoyconManager.Instance.j.Clear();
+        joyconL = null;
+        joyconR = null;
+
+        ushort vendorID = 0x057E;         // ベンダーID
+        ushort[] productIDs = { 0x2006, 0x2007 }; // Joycon左: 0x2006、Joycon右: 0x2007
+
+        // デバイスの数
+        foreach (ushort pid in productIDs)
+        {
+            // 接続されているデバイス一覧の取得
+            IntPtr list = HIDapi.hid_enumerate(vendorID, pid);
+            // すべてのデバイスを走査
+            while (list != IntPtr.Zero)
+            {
+                hid_device_info info = Marshal.PtrToStructure<hid_device_info>(list);
+
+                IntPtr handle = HIDapi.hid_open_path(info.path);
+                if (handle != IntPtr.Zero)
+                {
+                    bool isLeft = (info.product_id == 0x2006);  // 左のjoyconを取得
+                    // joyconインスタンスの生成・接続
+                    Joycon jc = new Joycon(handle, imu: true, localize: false, alpha: 0.5f, left: isLeft);
+                    jc.Attach();
+                    jc.Begin();
+                    JoyconManager.Instance.j.Add(jc);
+                }
+
+                list = info.next;
+            }
+        }
+
+        // 左右のjoyconに接続
+        joycons = JoyconManager.Instance.j;
+        for(int i = 0; i < joycons.Count; i++)
+        {
+            if (joycons[i].isLeft) joyconL = joycons[i];
+            else joyconR = joycons[i];
+        }
+
+        if (joyconL != null && joyconR != null) return true;        // 成功
+        else return false;      // 失敗
+    }
+
+
+    /// <summary>
+    /// 自動移動のオンオフ切り替え関数
+    /// </summary>
+    /// <param name="flag"></param>
+    public void ChangeIsAutoRun(bool flag)
+    {
+        isAutoRun = flag;
     }
 }

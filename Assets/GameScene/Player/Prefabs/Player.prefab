@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 1204856244980510001}
   - component: {fileID: 8256376962330103679}
   - component: {fileID: 4169501513991122048}
-  - component: {fileID: 3537939297264215155}
+  - component: {fileID: -4436967561762729947}
   - component: {fileID: 870521055600750009}
   - component: {fileID: 2506109713057986790}
   - component: {fileID: 1284717542517097374}
@@ -172,7 +172,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   stun: 0
---- !u!114 &3537939297264215155
+--- !u!114 &-4436967561762729947
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -181,17 +181,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 263082010370766361}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfdebc87f0427c4469ba7f69fa23f5e6, type: 3}
+  m_Script: {fileID: 11500000, guid: f3d35197433528f4ca4e1bb02564974a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  logText: {fileID: 0}
-  autoRotateYawThreshold: 40
-  autoRotateSpeed: 10
-  threshold: 3
-  inputCount: 10
-  moveSpeed: 10
-  repulsiveForce: 3
-  checkTime: 3
+  sensitivity: 100
+  autoRotSpeed: 3
+  moveForce: 1
+  maxMoveForce: 3
+  minMoveSpeed: 1
+  isAutoRun: 1
+  autoRunThreshould: 1
+  moveThreshould: 2
+  checkInterval: 0.2
 --- !u!114 &870521055600750009
 MonoBehaviour:
   m_ObjectHideFlags: 0

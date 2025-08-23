@@ -285,7 +285,7 @@ public class JoyconController : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             Debug.Log("ÉvÉåÉCÉÑÅ[Ç∆è’ìÀ");
-            rb.AddForce(backDir * repulsiveForce * 1.5f, ForceMode.Impulse);
+            //rb.AddForce(backDir * repulsiveForce * 1.5f, ForceMode.Impulse);
             return;
         }
 

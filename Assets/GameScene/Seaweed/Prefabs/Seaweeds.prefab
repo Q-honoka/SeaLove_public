@@ -1,0 +1,348 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3877008711662416834
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 416932427946891534}
+  m_Layer: 0
+  m_Name: Seaweeds
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &416932427946891534
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3877008711662416834}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.044868223, y: -0.21581677, z: -0.2650059}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 834946451801258390}
+  - {fileID: 769504531593294499}
+  - {fileID: 8432567687486258974}
+  - {fileID: 2269129048843569789}
+  - {fileID: 1257321415410565590}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &541452857370507246
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 416932427946891534}
+    m_Modifications:
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.14486822
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.21581677
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.46500587
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2142190632285367426, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_Name
+      value: kaisou_yureru 5
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+--- !u!4 &1257321415410565590 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+  m_PrefabInstance: {fileID: 541452857370507246}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &688161735725481029
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 416932427946891534}
+    m_Modifications:
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.055131778
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.21581677
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.46500587
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2142190632285367426, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_Name
+      value: kaisou_yureru 4
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+--- !u!4 &2269129048843569789 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+  m_PrefabInstance: {fileID: 688161735725481029}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2043670922385310875
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 416932427946891534}
+    m_Modifications:
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.15513179
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.21581677
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.2650059
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2142190632285367426, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_Name
+      value: kaisou_yureru 2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+--- !u!4 &769504531593294499 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+  m_PrefabInstance: {fileID: 2043670922385310875}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2118685191901777838
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 416932427946891534}
+    m_Modifications:
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.044868223
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.21581677
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.2650059
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2142190632285367426, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_Name
+      value: kaisou_yureru 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+--- !u!4 &834946451801258390 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+  m_PrefabInstance: {fileID: 2118685191901777838}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7203287742207723814
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 416932427946891534}
+    m_Modifications:
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.24486822
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.21581677
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.2650059
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2142190632285367426, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+      propertyPath: m_Name
+      value: kaisou_yureru 3
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+--- !u!4 &8432567687486258974 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1653181338594424376, guid: 5de180ae3fdf59d4a89c8bec171722ae, type: 3}
+  m_PrefabInstance: {fileID: 7203287742207723814}
+  m_PrefabAsset: {fileID: 0}
