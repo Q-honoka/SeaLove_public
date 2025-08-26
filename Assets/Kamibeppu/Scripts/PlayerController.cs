@@ -21,7 +21,7 @@ public class PlayerController : MonoBehaviour
     /* 回転に使用する変数 */
     private float pitchThreshould = 45f;     // 上下の回転角度のしきい値
     private float gyroMinThreshould = 0.001f;    // ジャイロの下限値
-    private float gyroMaxThreshould = 5f;        // ジャイロの上限値
+    //private float gyroMaxThreshould = 5f;        // ジャイロの上限値
     private const float autoRotationThreshouldR = 30f;   // 自動回転のしきい値
     private float autoRotThreshouldR = 0.0f;
     private const float autoRotationThreshouldL = -30f;   // 自動回転のしきい値
