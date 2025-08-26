@@ -70,7 +70,7 @@ public class PlayerController : MonoBehaviour
         preRot = currRot;
         rb = GetComponent<Rigidbody>();
     }
-
+    
     void Update()
     {
         if(joyconL == null || joyconR == null)
@@ -85,7 +85,7 @@ public class PlayerController : MonoBehaviour
 
         PlayerRotate();
 
-        //PlayerMove();
+        PlayerMove();
     }
 
     /// <summary>
@@ -124,7 +124,6 @@ public class PlayerController : MonoBehaviour
         yaw = gyroY * Time.deltaTime * sensitivity;     // ¶‰E
 
         currRot = transform.eulerAngles;    // Œ»İ‚Ì‰ñ“]‚ğæ“¾
-        //Debug.Log("‰ñ“]‘OF" + currRot);
 
         // ã‰º‚Ì‰ñ“]‚Ì§ŒÀ
         currRot.x += pitch;
@@ -138,7 +137,6 @@ public class PlayerController : MonoBehaviour
         AutoRotation();
 
         transform.rotation = Quaternion.Euler(currRot);     // ‰ñ“]‚ğ“K—p
-        //Debug.Log("‰ñ“]Œã" + currRot);
     }
 
     /// <summary>
