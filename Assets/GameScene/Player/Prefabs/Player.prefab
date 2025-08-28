@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 542945228737473752}
   - component: {fileID: 1284717542517097374}
   - component: {fileID: 993086831498528261}
+  - component: {fileID: 4396232088990910327}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -262,6 +263,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04fcab768d4e1914ebb4773ab4fb96dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  maxFOV: 70
+--- !u!114 &4396232088990910327
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 263082010370766361}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52cc2e0c0cfb406429058739ec538ccc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  collider: {fileID: 1420432487939195668}
 --- !u!1 &1420432487939195668
 GameObject:
   m_ObjectHideFlags: 0
@@ -274,7 +289,6 @@ GameObject:
   - component: {fileID: 7622902632704884047}
   - component: {fileID: 7655671090993693896}
   - component: {fileID: 4077836576142406257}
-  - component: {fileID: 2627122129313527722}
   m_Layer: 0
   m_Name: Collider
   m_TagString: Untagged
@@ -477,7 +491,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.25
+      scalar: 0.15
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -1231,7 +1245,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 200
+      scalar: 100
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -5117,18 +5131,6 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
---- !u!114 &2627122129313527722
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1420432487939195668}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 52cc2e0c0cfb406429058739ec538ccc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &2384497879957470870
 GameObject:
   m_ObjectHideFlags: 0

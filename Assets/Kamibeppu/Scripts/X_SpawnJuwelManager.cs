@@ -53,6 +53,9 @@ public class X_SpawnJuwelManager : MonoBehaviour
          * 生成個数がスポーンエリアより大きい数だった場合は生成個数をスポーンエリアの数にする。
          */
 
+        childUpSpawnAreas = new GameObject[parentUpSpawnAreas.transform.childCount];
+        childDownSpawnAreas = new GameObject[parentDownSpawnAreas.transform.childCount];
+
         // 上層のスポーンエリアの取得
         for (int i = 0; i < parentUpSpawnAreas.transform.childCount; i++)
         {
@@ -62,7 +65,7 @@ public class X_SpawnJuwelManager : MonoBehaviour
         // 下層のスポーンエリアの取得
         for (int i = 0; i < parentDownSpawnAreas.transform.childCount; i++)
         {
-            childDownSpawnAreas[i] = parentUpSpawnAreas.transform.GetChild(i).gameObject;
+            childDownSpawnAreas[i] = parentDownSpawnAreas.transform.GetChild(i).gameObject;
         }
 
         // 生成個数がスポーンエリアの数を超えていたら、生成個数をスポーンエリアの数に設定
@@ -126,7 +129,7 @@ public class X_SpawnJuwelManager : MonoBehaviour
         for (int i = 0; i < spawnAreas.Length; i++)
         {
             // 生成場所に他の宝石が無ければ生成
-            if (CheckOverlap(spawnAreas[childIndex].transform.position) == true)
+            if (!CheckOverlap(spawnAreas[childIndex].transform.position) == true)
             {
                 Instantiate(juwelPrefabs[juwelIndex], spawnAreas[childIndex].transform);
                 return;
