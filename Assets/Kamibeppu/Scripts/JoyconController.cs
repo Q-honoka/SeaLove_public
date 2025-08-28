@@ -356,4 +356,12 @@ public class JoyconController : MonoBehaviour
         }
         Debug.Log("Ú‘±¸”s");
     }
+
+    /// <summary>
+    /// ƒWƒ‡ƒCƒRƒ“‚ğU“®‚³‚¹‚éŠÖ”
+    /// </summary>
+    //public void JoyconRumble()
+    //{
+    //    joyconL.SetRumble(100, 160, 10, 1);
+    //}
 }
