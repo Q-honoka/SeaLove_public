@@ -7,10 +7,12 @@ public class JuwelCollector : MonoBehaviour
     [SerializeField] private float RespawnSeconds;
 
     private GameObject juwel;
+    private ParticleSystem shine;
 
     private void Awake()
     {
         juwel = this.transform.GetChild(0).gameObject;
+        shine = this.GetComponentInChildren<ParticleSystem>();
     }
 
     private void OnTriggerEnter(Collider other)
@@ -18,7 +20,7 @@ public class JuwelCollector : MonoBehaviour
         GameObject player = other.transform.parent.gameObject;
         if (player.CompareTag("Player"))
         {
-            Debug.Log("Gem取得！");
+            //Debug.Log("Gem取得！");
             // 宝石のカウントを追加
             player.GetComponent<NetPlayerController>().AddGem();
 
@@ -28,6 +30,7 @@ public class JuwelCollector : MonoBehaviour
             if (juwel.activeSelf)
             {
                 juwel.SetActive(false);
+                shine.Stop();
                 StartCoroutine(RespawnJuwelCoroutine());
             }
         }
@@ -45,5 +48,6 @@ public class JuwelCollector : MonoBehaviour
         yield return new WaitForSeconds(RespawnTime);
         // 再生成の時間経過したら再表示する
         juwel.SetActive(true);
+        shine.Play();
     }
 }

@@ -21,7 +21,7 @@ public class PlayerController : MonoBehaviour
     /* 回転に使用する変数 */
     private float pitchThreshould = 45f;     // 上下の回転角度のしきい値
     private float gyroMinThreshould = 0.001f;    // ジャイロの下限値
-    private float gyroMaxThreshould = 5f;        // ジャイロの上限値
+    //private float gyroMaxThreshould = 5f;        // ジャイロの上限値
     private const float autoRotationThreshouldR = 30f;   // 自動回転のしきい値
     private float autoRotThreshouldR = 0.0f;
     private const float autoRotationThreshouldL = -30f;   // 自動回転のしきい値
@@ -70,7 +70,7 @@ public class PlayerController : MonoBehaviour
         preRot = currRot;
         rb = GetComponent<Rigidbody>();
     }
-
+    
     void Update()
     {
         if(joyconL == null || joyconR == null)
@@ -85,7 +85,7 @@ public class PlayerController : MonoBehaviour
 
         PlayerRotate();
 
-        //PlayerMove();
+        PlayerMove();
     }
 
     /// <summary>
@@ -124,7 +124,6 @@ public class PlayerController : MonoBehaviour
         yaw = gyroY * Time.deltaTime * sensitivity;     // 左右
 
         currRot = transform.eulerAngles;    // 現在の回転を取得
-        //Debug.Log("回転前：" + currRot);
 
         // 上下の回転の制限
         currRot.x += pitch;
@@ -138,7 +137,6 @@ public class PlayerController : MonoBehaviour
         AutoRotation();
 
         transform.rotation = Quaternion.Euler(currRot);     // 回転を適用
-        //Debug.Log("回転後" + currRot);
     }
 
     /// <summary>

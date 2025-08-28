@@ -11,7 +11,7 @@ public class ColParticle : MonoBehaviour
 
     void Start()
     {
-       
+       particle = GetComponent<ParticleSystem>();
     }
 
     void OnCollisionEnter(Collision collision)

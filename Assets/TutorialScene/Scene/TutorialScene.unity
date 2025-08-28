@@ -2058,7 +2058,7 @@ MonoBehaviour:
   buttonDir: 0
   inputCooldown: 0.3
   longPressButtonTime: 3
-  stickL: []
+  startInputTime: 0.3
 --- !u!114 &471963302
 MonoBehaviour:
   m_ObjectHideFlags: 0

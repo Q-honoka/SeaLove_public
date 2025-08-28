@@ -33,10 +33,11 @@ public class NetPlayerController : NetworkBehaviour
         if (isLocalPlayer == false)
         {
             GetComponent<JoyconManager>().enabled = false;
-            GetComponent<JoyconController>().enabled = false;
+            GetComponent<PlayerController>().enabled = false;
             GetComponent<DebugPlayerController>().enabled = false;
             GetComponent<PlayerEffectController>().enabled = false;
             GetComponent<PlayerCameraController>().enabled = false;
+            GetComponent<PlayerCollisionController>().enabled = false;
         }
     }
 
