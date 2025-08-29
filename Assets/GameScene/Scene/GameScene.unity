@@ -7355,6 +7355,8 @@ MonoBehaviour:
   initSelectButton: {fileID: 0}
   settingsMenu: {fileID: 1088694077}
   debug: 1
+  selectedOb: {fileID: 0}
+  stickX: 0
 --- !u!1001 &1891399238
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8246,9 +8248,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4957546217795501557, guid: b01a3cb31b3a961468bc93913d99880e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.877
+      objectReference: {fileID: 0}
     - target: {fileID: 5146893565057746714, guid: b01a3cb31b3a961468bc93913d99880e, type: 3}
       propertyPath: m_Name
       value: Stage
+      objectReference: {fileID: 0}
+    - target: {fileID: 7594180065589613981, guid: b01a3cb31b3a961468bc93913d99880e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.069
+      objectReference: {fileID: 0}
+    - target: {fileID: 7594180065589613981, guid: b01a3cb31b3a961468bc93913d99880e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.373
+      objectReference: {fileID: 0}
+    - target: {fileID: 7594180065589613981, guid: b01a3cb31b3a961468bc93913d99880e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.186
       objectReference: {fileID: 0}
     - target: {fileID: 8994704286763938598, guid: b01a3cb31b3a961468bc93913d99880e, type: 3}
       propertyPath: gemText

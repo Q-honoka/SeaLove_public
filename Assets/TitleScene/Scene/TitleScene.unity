@@ -657,6 +657,8 @@ MonoBehaviour:
   initSelectButton: {fileID: 2004109594}
   settingsMenu: {fileID: 1321069644}
   debug: 1
+  selectedOb: {fileID: 0}
+  stickX: 0
 --- !u!114 &1304509488
 MonoBehaviour:
   m_ObjectHideFlags: 0
