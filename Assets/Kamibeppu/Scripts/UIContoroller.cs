@@ -1,196 +1,218 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class UIContoroller : MonoBehaviour
 {
-    public enum BUTTON_DIR
-    {
-        HORIZONTAL = 0,     // 水平方向
-        VERTICAL = 1,       // 垂直方向
-    }
-
-    [SerializeField, Header("シーン内にあるボタン")]
-    private Button[] buttons;
-    [SerializeField, Header("ボタンの配置方向")]
-    private BUTTON_DIR buttonDir;
-    [SerializeField, Header("再入力までのクール時間")]
-    private float inputCooldown = 0.3f;
-    [SerializeField, Header("ボタンの長押し時間")]
-    private float longPressButtonTime = 3f;
-    [SerializeField, Header("入力開始までの時間")]
-    private float startInputTime = 0.3f;
-
     private List<Joycon> joycons;
     private Joycon joyconL;
     private Joycon joyconR;
-    private float[] stickL;                  // 左スティックの値
-    private float stickThreshold = 0.8f;    // しきい値
-    private int preSelectButtonIndex;       // １つ前に選択されたボタン
-    private int selectButtonIndex;          // 選択中のボタン
-    private float lastInputTime;            // 最後に入力された時間
-    private bool pressAButton;               // Aボタンを押したらtrue
-    private bool isSinglePress;             // 長押しか否か
-    private float longPressTimer;           // 長押しの経過時間
-    private float timer;        // 経過時間
+
+    public GameObject initSelectButton; // 初期選択ボタン
+    public GameObject settingsMenu;     // 設定画面
+    public bool debug = false;      // デバッグ用
+
+    private float moveCoolTime = 0.4f;
+    private float lastMoveTime = 0f;
+    private float[] stick = new float[2];
+    private float stickX = 0f;
+    private float stickY = 0f;
+    private float stickThreshould = 0.5f;
+    private bool isHold = false;
+    private float buttonHoldTime = 0f;
+    private float buttonHoldThreashould = 1f;
+    private float inputDelay = 1f;   // 入力可能になるまでの時間
+    private float inputStartTime = 0f;
 
     void Start()
     {
-        // joyconの取得
         joycons = JoyconManager.Instance.j;
-        if (joycons == null || joycons.Count <= 0)
+        for (int i = 0; i < joycons.Count; i++)
         {
-            Debug.Log("joyconが取得できない");
-            return;
+            if (joycons[i].isLeft) joyconL = joycons[i];
+            else joyconR = joycons[i];
         }
 
-        foreach (Joycon jc in joycons)
+        // 初期に選択されているボタンを設定
+        if (EventSystem.current.currentSelectedGameObject == null)
         {
-            if (jc.isLeft) joyconL = jc;
-            else joyconR = jc;
+            if (initSelectButton == null)
+            {
+                Debug.Log("初期選択ボタンがないので設定できない");
+                return;
+            }
+            EventSystem.current.SetSelectedGameObject(initSelectButton);
         }
 
-        // 変数初期化
-        preSelectButtonIndex = 0;
-        selectButtonIndex = 0;
-        buttons[selectButtonIndex].Select();
-        pressAButton = false;
-        longPressTimer = 0;
-
-        // チュートリアルシーンだったら長押しのフラグをたてる
-        if (SceneManager.GetActiveScene().name == "TutorialScene")
-        {
-            isSinglePress = false;
-        }
-        else
-        {
-            isSinglePress = true;
-        }
+        isHold = SceneManager.GetActiveScene().name == "TutorialScene" ? true : false;
+        inputStartTime = Time.time + inputDelay;
     }
 
     void Update()
     {
-        // 入力開始時間まで入力できない
-        timer += Time.deltaTime;
-        if (timer < startInputTime)
+        // 入力可能時間になるまで処理しない
+        if (Time.time < inputStartTime)
+        {
             return;
-
+        }
+        
         if (joyconL == null || joyconR == null)
         {
-            Debug.Log("接続されていない");
             return;
         }
 
-        // スティックの傾きを取得
-        stickL = joyconL.GetStick();
+        // データ取得
+        stick = joyconL.GetStick();
+        stickX = stick[0];
+        stickY = stick[1];
 
-        // ボタン選択
-        StickInput();
-
-        if(isSinglePress)
+        // UI操作
+        if (Time.time - lastMoveTime > moveCoolTime)
         {
-            SinglePress();  // 単押し
-        }
-        else
-        {
-            LongPress();    // 長押し
+            if (stickY > stickThreshould)      // 上に移動
+            {
+                MoveUI(Vector3.up);
+                lastMoveTime = Time.time;
+            }
+            else if (stickY < -stickThreshould) // 下に移動
+            {
+                MoveUI(Vector3.down);
+                lastMoveTime = Time.time;
+            }
+            else if (stickX > stickThreshould)  // 右に移動
+            {
+                MoveUI(Vector3.right);
+                lastMoveTime = Time.time;
+            }
+            else if (stickX < -stickThreshould) // 左に移動
+            {
+                MoveUI(Vector3.left);
+                lastMoveTime = Time.time;
+            }
         }
 
-        // Bボタンが押されたら
+        // 決定処理
+        if(JoyconSubmit())
+        {
+            ExecuteEvents.Execute(EventSystem.current.currentSelectedGameObject, new BaseEventData(EventSystem.current), ExecuteEvents.submitHandler);
+            EventSystem.current.currentSelectedGameObject.GetComponent<Button>().interactable = false;
+        }
+
+
+        // キャンセル
         if (joyconR.GetButtonDown(Joycon.Button.DPAD_DOWN))
         {
-            PushBAction();
+            Debug.Log("キャンセル");
+            ExecuteEvents.Execute(EventSystem.current.currentSelectedGameObject, new BaseEventData(EventSystem.current), ExecuteEvents.cancelHandler);
+            EventSystem.current.currentSelectedGameObject.GetComponent<Button>().interactable = true;
+        }
+
+        // 設定画面を開く
+        if (joyconR.GetButtonDown(Joycon.Button.PLUS))
+        {
+            if (settingsMenu == null)
+            {
+                Debug.Log("設定画面がないので表示できない");
+                return;
+            }
+            settingsMenu.SetActive(!settingsMenu.activeSelf);
+            EventSystem.current.SetSelectedGameObject(GameObject.Find("Setting_AutoButton"));
+        }
+
+        // デバッグ用(キーで設定画面を開く/閉じる)
+        if(debug)
+        {
+            if (Input.GetKeyDown(KeyCode.M))
+            {
+                if (settingsMenu == null)
+                {
+                    Debug.Log("設定画面がないので表示できない");
+                    return;
+                }
+                settingsMenu.SetActive(!settingsMenu.activeSelf);
+                EventSystem.current.SetSelectedGameObject(GameObject.Find("Setting_AutoButton"));
+            }
+        }
+
+        // 選択中のボタンがなければ初期選択ボタンを選択状態にする
+        if (EventSystem.current.currentSelectedGameObject == null)
+        {
+            EventSystem.current.SetSelectedGameObject(initSelectButton);
         }
     }
 
     /// <summary>
-    /// スティックの値取得
+    /// メニュー操作
     /// </summary>
-    private void StickInput()
+    /// <param name="dir"></param>
+    private void MoveUI(Vector3 dir)
     {
-        // ボタンが１つしかないなら処理をしない
-        if (buttons.Length <= 1) return;
+        GameObject current = EventSystem.current.currentSelectedGameObject;
+        if (current == null) return;
 
-        // 最後に入力されてからの時間がクールタイム未満だったら処理をしない
-        if (Time.time - lastInputTime < inputCooldown) return;
+        Selectable selectable = current.GetComponent<Selectable>();
+        if (selectable == null) return;
 
-        // スティックでボタン選択
-        if (stickL[(int)buttonDir] > stickThreshold)
+        Selectable next = null;
+        if (dir == Vector3.up)           // 上
         {
-            selectButtonIndex++;
-            lastInputTime = Time.time;
+            next = selectable.FindSelectableOnUp();
         }
-        else if (stickL[(int)buttonDir] < -stickThreshold)
+        else if (dir == Vector3.down)    // 下
         {
-            selectButtonIndex--;
-            lastInputTime = Time.time;
+            next = selectable.FindSelectableOnDown();
         }
-
-        // ボタンの選択処理(直前に選択していたインデックスと異なる場合、更新処理をする)
-        if (preSelectButtonIndex != selectButtonIndex)
+        else if (dir == Vector3.left)    // 左
         {
-            selectButtonIndex = Mathf.Clamp(selectButtonIndex, 0, buttons.Length - 1);
-            buttons[selectButtonIndex].Select();
-            preSelectButtonIndex = selectButtonIndex;
+            next = selectable.FindSelectableOnLeft();
+        }
+        else if (dir == Vector3.right)   // 右
+        {
+            next = selectable.FindSelectableOnRight();
         }
 
-        // ボタンの選択処理
-        //selectButtonIndex = Mathf.Clamp(selectButtonIndex, 0, buttons.Length - 1);
-        //buttons[selectButtonIndex].Select();
-    }
-
-    /// <summary>
-    /// Bボタンが押されたときの処理
-    /// </summary>
-    private void PushBAction()
-    {
-        Debug.Log("キャンセル処理");
-    }
-
-    /// <summary>
-    /// Aボタンの単押し処理
-    /// </summary>
-    private void SinglePress()
-    {
-        // Aボタンが押されたらそのボタンの処理を実行
-        if (joyconR.GetButtonDown(Joycon.Button.DPAD_RIGHT))
+        if (next != null)
         {
-            Debug.Log(buttons[selectButtonIndex] + " でAボタンが押された");
-            buttons[selectButtonIndex].onClick.Invoke();
+            Debug.Log("移動");
+            next.Select();
         }
     }
 
     /// <summary>
-    /// Aボタンの長押し処理
+    /// Joyconを使った決定処理
     /// </summary>
-    private void LongPress()
+    /// <returns></returns>
+    private bool JoyconSubmit()
     {
-        // ボタン押下で計測開始。離されたら計測終了
-        if (joyconR.GetButtonDown(Joycon.Button.DPAD_RIGHT))
+        if (isHold)      // 長押しで決定
         {
-            pressAButton = true;
+            if (joyconR.GetButton(Joycon.Button.DPAD_RIGHT))
+            {
+                buttonHoldTime += Time.deltaTime;
+
+                // 一定時間押されたら決定
+                if (buttonHoldTime > buttonHoldThreashould)
+                {
+                    buttonHoldTime = 0f;
+                    return true;
+                }
+            }
+            else
+            {
+                buttonHoldTime = 0f;    // リセット
+                return false;
+            }
         }
-        if (joyconR.GetButtonUp(Joycon.Button.DPAD_RIGHT))
+        else        // 単押しで決定
         {
-            pressAButton = false;
+            if (joyconR.GetButtonDown(Joycon.Button.DPAD_RIGHT))
+            {
+                return true;
+            }
         }
 
-        // 押されている間、経過時間を取得
-        if (pressAButton)
-        {
-            longPressTimer += Time.deltaTime;
-        }
-        else
-        {
-            longPressTimer = 0;
-        }
-
-        // 長押しの時間が規定時間を経過したら
-        if (longPressTimer > longPressButtonTime)
-        {
-            buttons[selectButtonIndex].onClick.Invoke();
-            longPressTimer = 0;
-        }
+        return false;
     }
 }
