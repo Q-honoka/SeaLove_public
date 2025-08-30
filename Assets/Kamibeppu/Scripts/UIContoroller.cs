@@ -12,23 +12,25 @@ public class UIContoroller : MonoBehaviour
 
     public GameObject initSelectButton; // 初期選択ボタン
     public GameObject settingsMenu;     // 設定画面
-    public bool debug = false;          // デバッグ用
 
-    public GameObject selectedOb;      // 選択されているオブジェクト
-    private float moveCoolTime = 0.4f;  // 操作可能になるまでのクールタイム
-    private float lastMoveTime = 0f;
+    public GameObject selectedOb;       // 選択されているオブジェクト
+    private GameObject initSelectSettingOb;    // 最初に選択されているオブジェクト
+    private float moveCoolTime = 1f;   // 操作可能になるまでのクールタイム
+    private float moveTime = 0f;
     private float[] stick = new float[2];
-    public float stickX = 0f;
+    private float stickX = 0f;
     private float stickY = 0f;
     private float stickThreshould = 0.5f;   // 入力のしきい値
     private bool isHold = false;            // 長押しかどうか
     private float buttonHoldTime = 0f;      // 長押し時間
     private float buttonHoldThreashould = 1f;   // 決定までに必要な時間
+    private float inputTimer = 0f;
     private float inputDelay = 1f;   // 入力可能になるまでの時間
     private float inputStartTime = 0f;
     private Slider targetSlider;    // 選択中のスライダー
     private Toggle targetToggle;    // 選択中のトグル
     private float sliderSpeed = 0.5f;
+    private float delta = 0f;
 
     void Start()
     {
@@ -53,17 +55,24 @@ public class UIContoroller : MonoBehaviour
         isHold = SceneManager.GetActiveScene().name == "TutorialScene" ? true : false;
         inputStartTime = Time.time + inputDelay;
         selectedOb = EventSystem.current.currentSelectedGameObject;
+        if(settingsMenu != null)
+        {
+            initSelectSettingOb = settingsMenu.transform.GetChild(0).gameObject;
+        }
     }
 
     void Update()
     {
+        delta = Time.deltaTime;
         selectedOb = EventSystem.current.currentSelectedGameObject;
         // 入力可能時間になるまで処理しない
-        if (Time.time < inputStartTime)
+        if (inputTimer < inputStartTime)
         {
+            inputTimer += delta;
             return;
         }
-        
+
+        moveTime += delta;
         if (joyconL == null || joyconR == null)
         {
             return;
@@ -73,49 +82,30 @@ public class UIContoroller : MonoBehaviour
         stick = joyconL.GetStick();
         stickX = stick[0];
         stickY = stick[1];
+        moveTime += delta;
 
         // UI操作
-        if (Time.time - lastMoveTime > moveCoolTime)
+        if (moveTime > moveCoolTime)
         {
             if (stickY > stickThreshould)      // 上に移動
             {
                 MoveUI(Vector3.up);
-                lastMoveTime = Time.time;
+                moveTime = 0;
             }
             else if (stickY < -stickThreshould) // 下に移動
             {
                 MoveUI(Vector3.down);
-                lastMoveTime = Time.time;
+                moveTime = 0;
             }
             else if (stickX > stickThreshould)  // 右に移動
             {
                 MoveUI(Vector3.right);
-                lastMoveTime = Time.time;
+                moveTime = 0;
             }
             else if (stickX < -stickThreshould) // 左に移動
             {
                 MoveUI(Vector3.left);
-                lastMoveTime = Time.time;
-            }
-        }
-
-        // 設定画面処理
-        if(settingsMenu.activeSelf && selectedOb != null)
-        {
-            // スライダーの操作
-            targetSlider = selectedOb.GetComponentInChildren<Slider>();
-            if(targetSlider != null && Mathf.Abs(stickX) > stickThreshould)
-            {
-                Debug.Log("スライダー");
-                targetSlider.value += stickX * sliderSpeed;
-            }
-
-            // トグルの操作
-            targetToggle = selectedOb.GetComponent<Toggle>();
-            if(targetToggle != null && JoyconSubmit())
-            {
-                Debug.Log("トグル");
-                targetToggle.isOn = !targetToggle.isOn;
+                moveTime = 0;
             }
         }
 
@@ -123,8 +113,9 @@ public class UIContoroller : MonoBehaviour
         if (JoyconSubmit())
         {
             ExecuteEvents.Execute(selectedOb, new BaseEventData(EventSystem.current), ExecuteEvents.submitHandler);
-            if(selectedOb.GetComponent<Button>() != null)
+            if (selectedOb.GetComponent<Button>() != null && isHold && !settingsMenu.activeSelf)
             {
+                Debug.Log("長押し決定完了");
                 selectedOb.GetComponent<Button>().interactable = false;
             }
         }
@@ -135,7 +126,7 @@ public class UIContoroller : MonoBehaviour
         {
             Debug.Log("キャンセル");
             ExecuteEvents.Execute(selectedOb, new BaseEventData(EventSystem.current), ExecuteEvents.cancelHandler);
-            if (selectedOb.GetComponent<Button>() != null)
+            if (selectedOb.GetComponent<Button>() != null && isHold && !settingsMenu.activeSelf)
             {
                 selectedOb.GetComponent<Button>().interactable = true;
             }
@@ -150,28 +141,53 @@ public class UIContoroller : MonoBehaviour
                 return;
             }
             settingsMenu.SetActive(!settingsMenu.activeSelf);
-            EventSystem.current.SetSelectedGameObject(GameObject.Find("Setting_AutoButton"));
-        }
-
-        // デバッグ用(キーで設定画面を開く/閉じる)
-        if(debug)
-        {
-            if (Input.GetKeyDown(KeyCode.M))
+            if (settingsMenu.activeSelf)
             {
-                if (settingsMenu == null)
-                {
-                    Debug.Log("設定画面がないので表示できない");
-                    return;
-                }
-                settingsMenu.SetActive(!settingsMenu.activeSelf);
-                EventSystem.current.SetSelectedGameObject(GameObject.Find("Setting_AutoButton"));
+                initSelectSettingOb = GameObject.Find("Setting_AutoToggle");
+                EventSystem.current.SetSelectedGameObject(initSelectSettingOb);
+                selectedOb = EventSystem.current.currentSelectedGameObject;
+            }
+            else
+            {
+                EventSystem.current.SetSelectedGameObject(initSelectButton);
+                selectedOb = EventSystem.current.currentSelectedGameObject;
             }
         }
+
+        // 設定画面処理
+        if (settingsMenu.activeSelf && selectedOb != null)
+        {
+            // スライダーの操作
+            targetSlider = selectedOb.GetComponentInChildren<Slider>();
+            if (targetSlider != null && Mathf.Abs(stickX) > stickThreshould)
+            {
+                Debug.Log("スライダー");
+                targetSlider.value += stickX * sliderSpeed;
+            }
+
+            // トグルの操作
+            targetToggle = selectedOb.GetComponent<Toggle>();
+            if (targetToggle != null && JoyconSubmit())
+            {
+                Debug.Log("トグル");
+                targetToggle.isOn = !targetToggle.isOn;
+            }
+        }
+
 
         // 選択中のボタンがなければ初期選択ボタンを選択状態にする
         if (selectedOb == null)
         {
-            EventSystem.current.SetSelectedGameObject(initSelectButton);
+            if (settingsMenu != null && settingsMenu.activeSelf)
+            {
+                EventSystem.current.SetSelectedGameObject(initSelectSettingOb);
+                selectedOb = EventSystem.current.currentSelectedGameObject;
+            }
+            else
+            {
+                EventSystem.current.SetSelectedGameObject(initSelectButton);
+                selectedOb= EventSystem.current.currentSelectedGameObject;
+            }
         }
     }
 
@@ -223,7 +239,7 @@ public class UIContoroller : MonoBehaviour
         {
             if (joyconR.GetButton(Joycon.Button.DPAD_RIGHT))
             {
-                buttonHoldTime += Time.deltaTime;
+                buttonHoldTime += delta;
 
                 // 一定時間押されたら決定
                 if (buttonHoldTime > buttonHoldThreashould)
