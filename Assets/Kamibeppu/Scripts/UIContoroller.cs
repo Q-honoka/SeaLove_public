@@ -31,6 +31,7 @@ public class UIContoroller : MonoBehaviour
     private Toggle targetToggle;    // ‘I‘ð’†‚ÌƒgƒOƒ‹
     private float sliderSpeed = 0.5f;
     private float delta = 0f;
+    private int rotDir = -1;
 
     void Start()
     {
@@ -117,6 +118,7 @@ public class UIContoroller : MonoBehaviour
             {
                 Debug.Log("’·‰Ÿ‚µŒˆ’èŠ®—¹");
                 selectedOb.GetComponent<Button>().interactable = false;
+                EventSystem.current.SetSelectedGameObject(initSelectButton);
             }
         }
 

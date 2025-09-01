@@ -19,6 +19,7 @@ public class DebugUIController : MonoBehaviour
     private float inputDelay = 1f;   // 入力可能になるまでの時間
     private float inputStartTime = 0f;
     private float delta = 0f;
+    private Animator anim;
 
     // Start is called before the first frame update
     void Start()
@@ -35,6 +36,8 @@ public class DebugUIController : MonoBehaviour
         }
 
         isHold = SceneManager.GetActiveScene().name == "TutorialScene" ? true : false;
+        anim = SceneManager.GetActiveScene().name == "TutorialScene" ? initSelectButton.GetComponent<Animator>() : null;
+        anim.SetBool("isHolding", false);
         inputStartTime = Time.time + inputDelay;
         selectedOb = EventSystem.current.currentSelectedGameObject;
 
@@ -90,6 +93,7 @@ public class DebugUIController : MonoBehaviour
             {
                 Debug.Log("長押し決定完了");
                 selectedOb.GetComponent<Button>().interactable = false;
+                EventSystem.current.SetSelectedGameObject(initSelectButton);
             }
         }
 
@@ -184,19 +188,25 @@ public class DebugUIController : MonoBehaviour
     {
         if (isHold)      // 長押しで決定
         {
-            if (Input.GetKey(KeyCode.A))
+            if (Input.GetKey(KeyCode.A) && selectedOb.GetComponent<Button>().interactable == true)
             {
                 buttonHoldTime += delta;
+                if (anim != null && !anim.GetBool("isHolding"))
+                {
+                    anim.SetBool("isHolding", true);
+                }
 
                 // 一定時間押されたら決定
                 if (buttonHoldTime > buttonHoldThreashould)
                 {
+                    anim.SetBool("isHolding", false);
                     buttonHoldTime = 0f;
                     return true;
                 }
             }
             else
             {
+                anim.SetBool("isHolding", false);
                 buttonHoldTime = 0f;    // リセット
                 return false;
             }
