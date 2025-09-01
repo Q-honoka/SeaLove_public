@@ -127,10 +127,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aca8a6ad69a1d0f4386e8f9cbfe278b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  toggleLoveSprite:
+  - {fileID: 21300000, guid: 2accaf96ee816494d9ed2d43c856a043, type: 3}
+  - {fileID: 21300000, guid: 0f85caa287c88844892caf3bd801eff9, type: 3}
+  toggleSeaSprite:
+  - {fileID: 21300000, guid: fd93e798b31b06e4c96984b6d331f31a, type: 3}
+  - {fileID: 21300000, guid: e9c6bb34fc8bcbd4b9f26af4e37cb257, type: 3}
   autoRunToggle: {fileID: 344266936527354911}
   sensitivitySlider: {fileID: 2410569406659783533}
   volumeSlider: {fileID: 7221212083285529816}
-  player: {fileID: 0}
 --- !u!1001 &1006349711124757630
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -140,6 +145,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 1343817892444745120}
     m_Modifications:
     - target: {fileID: 187286787908538562, guid: 38164abc0b5a18748861ea69aac4f912, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1201001707694559548, guid: 38164abc0b5a18748861ea69aac4f912, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
@@ -182,6 +191,18 @@ PrefabInstance:
     - target: {fileID: 1425633442023072096, guid: 38164abc0b5a18748861ea69aac4f912, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3207501507398801171, guid: 38164abc0b5a18748861ea69aac4f912, type: 3}
+      propertyPath: m_Value
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 3207501507398801171, guid: 38164abc0b5a18748861ea69aac4f912, type: 3}
+      propertyPath: m_MaxValue
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 3207501507398801171, guid: 38164abc0b5a18748861ea69aac4f912, type: 3}
+      propertyPath: m_MinValue
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: 3207501507398801171, guid: 38164abc0b5a18748861ea69aac4f912, type: 3}
       propertyPath: m_Navigation.m_Mode
@@ -474,6 +495,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4859678538045645778, guid: 67668fb4d24e03349a759606ded47b58, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9163886042260968650, guid: 67668fb4d24e03349a759606ded47b58, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}

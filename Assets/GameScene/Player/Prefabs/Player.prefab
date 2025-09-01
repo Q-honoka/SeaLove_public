@@ -188,7 +188,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sensitivity: 100
-  autoRotSpeed: 3
+  autoRotSpeed: 0.2
   moveForce: 1
   maxMoveForce: 3
   minMoveSpeed: 1

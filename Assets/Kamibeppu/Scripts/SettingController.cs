@@ -3,10 +3,15 @@ using UnityEngine.UI;
 
 public class SettingController : MonoBehaviour
 {
+    public Sprite[] toggleLoveSprite;
+    public Sprite[] toggleSeaSprite;
     public Toggle autoRunToggle;
     public Slider sensitivitySlider;
     public Slider volumeSlider;
-    public GameObject player;
+    private GameObject[] players;
+    private GameObject player;
+    private GameObject Background;
+    private GameObject Checkmark;
 
     private void OnEnable()
     {
@@ -20,6 +25,8 @@ public class SettingController : MonoBehaviour
         GameSettings.isAutoRun = autoRunToggle.isOn;
         GameSettings.sensitivity = sensitivitySlider.value;
         GameSettings.volume = volumeSlider.value;
+        player.GetComponent<PlayerController>().isAutoRun = autoRunToggle.isOn;
+        player.GetComponent<PlayerController>().sensitivity = sensitivitySlider.value;
     }
 
     // Start is called before the first frame update
@@ -27,27 +34,61 @@ public class SettingController : MonoBehaviour
     {
         sensitivitySlider.onValueChanged.AddListener(OnSensitivityChanged);
         autoRunToggle.onValueChanged.AddListener(OnAutoRunClicked);
+
+        if (autoRunToggle != null)
+        {
+            Background = autoRunToggle.transform.GetChild(0).gameObject;
+        }
+        if (Background != null)
+        {
+            Checkmark = Background.transform.GetChild(0).gameObject;
+        }
+
+        // 操作しているプレイヤーの取得
+        players = GameObject.FindGameObjectsWithTag("Player");
+        foreach (GameObject p in players)
+        {
+            if (p.gameObject.GetComponent<NetPlayerController>().isLocalPlayer)
+                player = p;
+        }
+
+        // 人魚に合わせた画像の挿入
+        if(player != null)
+        {
+            if (player.GetComponent<NetPlayerController>().playerId == 1 && Background != null)    // player1の場合
+            {
+                Background.GetComponent<Image>().sprite = toggleLoveSprite[0];
+                Checkmark.GetComponent<Image>().sprite = toggleLoveSprite[1];
+            }
+            else if(player.GetComponent<NetPlayerController>().playerId == 2 && Checkmark != null)  // player2の場合
+            {
+                Background.GetComponent<Image>().sprite = toggleSeaSprite[0];
+                Checkmark.GetComponent<Image>().sprite = toggleSeaSprite[1];
+            }
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 
     private void OnSensitivityChanged(float sensitivity)
     {
-        if(player != null)
+        if (player != null)
         {
             player.GetComponent<PlayerController>().sensitivity = sensitivity;
+            GameSettings.sensitivity = sensitivity;
         }
     }
 
     public void OnAutoRunClicked(bool isAutoRun)
     {
-        if(player != null)
+        if (player != null)
         {
             player.GetComponent<PlayerController>().isAutoRun = isAutoRun;
+            GameSettings.isAutoRun = isAutoRun;
         }
     }
 }

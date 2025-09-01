@@ -56,6 +56,8 @@ public class NetPlayerController : NetworkBehaviour
                 CmdSetPlayerId();
             }
 
+            GetComponent<PlayerController>().ApplySetting();
+
             Init();
 
             set = true;

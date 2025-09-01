@@ -300,13 +300,13 @@ public class PlayerController : MonoBehaviour
         else return false;      // 失敗
     }
 
-
     /// <summary>
-    /// 自動移動のオンオフ切り替え関数
+    /// 設定で変更した値を反映する関数
     /// </summary>
-    /// <param name="flag"></param>
-    public void ChangeIsAutoRun(bool flag)
+    public void ApplySetting()
     {
-        isAutoRun = flag;
+        isAutoRun = GameSettings.isAutoRun;
+        sensitivity = GameSettings.sensitivity;
     }
+
 }
