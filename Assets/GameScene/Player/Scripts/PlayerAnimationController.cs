@@ -40,6 +40,18 @@ public class PlayerAnimationController : NetworkBehaviour
             antor.SetBool("Run", false);
     }
 
+    public void Get()   // 9/7’Ç‹L
+    {
+        if (antor != null)
+            antor.SetTrigger("Get");
+    }
+
+    public void Stun()  // 9/7’Ç‹L
+    {
+        if (antor != null)
+            antor.SetTrigger("Stun");
+    }
+
     IEnumerator SetSkin()
     {
         NetPlayerController netPlayerController = GetComponent<NetPlayerController>();

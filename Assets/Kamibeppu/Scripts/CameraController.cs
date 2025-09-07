@@ -31,7 +31,7 @@ public class CameraController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // ’Ç‰Á
+        // ‰Á‘¬Žž‚ÉƒJƒƒ‰‚ÌŽ‹–ì‚ðL‚­‚·‚é
         if( cam != null )
         {
             if (rb.velocity.magnitude > speedThreshould)

@@ -24,7 +24,7 @@ public class PlayerCollisionController : MonoBehaviour
                 rb.AddForce(boundDir * boundsPlayerForce, ForceMode.Impulse); // ”½”­—Í‚ğ‰Á‚¦‚é
             }
         }
-        else if(collision.gameObject.CompareTag("Wall"))    // Õ“Ë‚µ‚½‘Šè‚ªê‡
+        else if(collision.gameObject.CompareTag("Wall"))    // Õ“Ë‚µ‚½‘Šè‚ª•Ç‚¾‚Á‚½ê‡
         {
             if (rb != null)
             {

@@ -1,3 +1,4 @@
+using Mirror;
 using System.Collections;
 using UnityEngine;
 
@@ -24,8 +25,9 @@ public class JuwelCollector : MonoBehaviour
             // 宝石のカウントを追加
             player.GetComponent<NetPlayerController>().AddGem();
 
-            /*  以下、上別府が変更しました.
-             */
+            /*  以下、上別府が変更しました. */
+            player.GetComponent<PlayerAnimationController>().Get(); // 取得アニメーション再生
+
             // 宝石が表示中なら非表示にする
             if (juwel.activeSelf)
             {

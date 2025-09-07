@@ -252,6 +252,7 @@ public class PlayerController : MonoBehaviour
             return true;    // Ú‘±‚³‚ê‚Ä‚¢‚é‚È‚çˆ—‚ğI‚¦‚é
         }
 
+        // joycon‚ÌÚ‘±‚ğØ‚é
         foreach(Joycon jc in JoyconManager.Instance.j)
         {
             jc.Detach();

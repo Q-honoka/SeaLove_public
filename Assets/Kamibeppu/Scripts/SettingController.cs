@@ -68,12 +68,6 @@ public class SettingController : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
-
     private void OnSensitivityChanged(float sensitivity)
     {
         if (player != null)

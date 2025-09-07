@@ -17,6 +17,7 @@ public class JellyFishController : MonoBehaviour
     {
         if (other.transform.tag == "Player")
         {
+            other.transform.GetComponent<PlayerAnimationController>().Stun();   // 9/7’Ç‹L
             PlayerEffectController playerEffect = other.transform.GetComponent<PlayerEffectController>();
             if (playerEffect != null)
             {
