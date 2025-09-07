@@ -4,13 +4,15 @@ public class PlayerCollisionController : MonoBehaviour
 {
     public float boundsPlayerForce = 1f;
     public float boundsWallForce = 0.5f;
+    private X_BubbleController bubble;
     private Rigidbody rb;
     private Vector3 boundDir;   // è’ìÀï˚å¸
 
     // Start is called before the first frame update
     void Start()
     {
-        rb = GetComponent<Rigidbody>(); 
+        rb = GetComponent<Rigidbody>();
+        //bubble = GameObject.Find("Canvas").gameObject.GetComponentInChildren<X_BubbleController>();
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -32,6 +34,22 @@ public class PlayerCollisionController : MonoBehaviour
                 boundDir = (transform.position - collision.contacts[0].point).normalized;
                 rb.AddForce(boundDir * boundsWallForce, ForceMode.Impulse); // è≠Çµé„Ç¢óÕÇ≈îΩî≠
             }
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if(other.gameObject.CompareTag("RecoverArea") && bubble != null)
+        {
+            bubble.StartRecover();
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.CompareTag("RecoverArea") && bubble != null)
+        {
+            bubble.StopRecover();
         }
     }
 }

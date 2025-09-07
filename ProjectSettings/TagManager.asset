@@ -11,6 +11,7 @@ TagManager:
   - CameraAngleChange
   - JellyFish
   - Wall
+  - RecoverArea
   layers:
   - Default
   - TransparentFX
