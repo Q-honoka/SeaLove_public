@@ -37,7 +37,7 @@ public class DebugUIController : MonoBehaviour
 
         isHold = SceneManager.GetActiveScene().name == "TutorialScene" ? true : false;
         anim = SceneManager.GetActiveScene().name == "TutorialScene" ? initSelectButton.GetComponent<Animator>() : null;
-        anim.SetBool("isHolding", false);
+        if(anim != null) anim.SetBool("isHolding", false);
         inputStartTime = Time.time + inputDelay;
         selectedOb = EventSystem.current.currentSelectedGameObject;
 
@@ -89,7 +89,7 @@ public class DebugUIController : MonoBehaviour
         if (DebugSubmit())
         {
             ExecuteEvents.Execute(selectedOb, new BaseEventData(EventSystem.current), ExecuteEvents.submitHandler);
-            if (selectedOb.GetComponent<Button>() != null && isHold)
+            if (isHold && selectedOb.GetComponent<Button>() != null)
             {
                 Debug.Log("’·‰Ÿ‚µŒˆ’èŠ®—¹");
                 selectedOb.GetComponent<Button>().interactable = false;
@@ -102,7 +102,7 @@ public class DebugUIController : MonoBehaviour
         {
             Debug.Log("ƒLƒƒƒ“ƒZƒ‹");
             ExecuteEvents.Execute(selectedOb, new BaseEventData(EventSystem.current), ExecuteEvents.cancelHandler);
-            if (selectedOb.GetComponent<Button>() != null && isHold)
+            if (isHold && selectedOb.GetComponent<Button>() != null)
             {
                 selectedOb.GetComponent<Button>().interactable = true;
             }

@@ -21,6 +21,7 @@ public class PlayerAnimationController : NetworkBehaviour
     {
         if (isLocalPlayer == false)
         {
+            if (antor == null) { return; }
             if (rb.velocity.magnitude != 0)
                 antor.SetBool("Run", true);
             else

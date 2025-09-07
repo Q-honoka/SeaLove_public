@@ -8616,6 +8616,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bubble
       objectReference: {fileID: 0}
+    - target: {fileID: 4817671554757743294, guid: 9653ffcd43223f04a98f57e4b104b02d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8278898024052067932, guid: 9653ffcd43223f04a98f57e4b104b02d, type: 3}
       propertyPath: m_LocalPosition.x
       value: -830
