@@ -8387,6 +8387,36 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b01a3cb31b3a961468bc93913d99880e, type: 3}
+--- !u!1 &2123584743 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3179952295270472038, guid: b01a3cb31b3a961468bc93913d99880e, type: 3}
+  m_PrefabInstance: {fileID: 2123584742}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2123584744 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 621694130530557922, guid: b01a3cb31b3a961468bc93913d99880e, type: 3}
+  m_PrefabInstance: {fileID: 2123584742}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2123584745 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4514874557234003898, guid: b01a3cb31b3a961468bc93913d99880e, type: 3}
+  m_PrefabInstance: {fileID: 2123584742}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2123584746 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5630933126470583579, guid: b01a3cb31b3a961468bc93913d99880e, type: 3}
+  m_PrefabInstance: {fileID: 2123584742}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2123584747 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3020857920051516715, guid: b01a3cb31b3a961468bc93913d99880e, type: 3}
+  m_PrefabInstance: {fileID: 2123584742}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2123584748 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3538333846200344197, guid: b01a3cb31b3a961468bc93913d99880e, type: 3}
+  m_PrefabInstance: {fileID: 2123584742}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1797685490585183305
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8622,7 +8652,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4817671554757743294, guid: 9653ffcd43223f04a98f57e4b104b02d, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8278898024052067932, guid: 9653ffcd43223f04a98f57e4b104b02d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8684,11 +8714,18 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4991645590608917146}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6125195856718bb4285e1e81413a36fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  bubbles:
+  - {fileID: 2123584748}
+  - {fileID: 2123584747}
+  - {fileID: 2123584746}
+  - {fileID: 2123584745}
+  - {fileID: 2123584744}
+  - {fileID: 2123584743}
 --- !u!1001 &8450782539423737183
 PrefabInstance:
   m_ObjectHideFlags: 0

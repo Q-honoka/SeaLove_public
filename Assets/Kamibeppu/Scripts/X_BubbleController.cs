@@ -3,28 +3,36 @@ using UnityEngine.UI;
 
 public class X_BubbleController : MonoBehaviour
 {
+    public GameObject[] bubbles;    // ステージ上の泡オブジェクト
     private Image im;
-    private float gageTime = 90f;
+    private GameObject[] players;   // 全てのプレイヤー
+    private GameObject player;      // プレイヤー
+    private float gageTime = 90f;   // ゲージが0になるまでの時間
     private float gage = 90;
     private bool recovering = false;
 
+    private void Start()
+    {
+    }
+
     private void Update()
     {
-        TestBubble();
-
         GageUpdate();
 
         if (60 <= gage)      // 大サイズの泡
         {
             im = this.transform.GetChild(0).GetComponent<Image>();
+            im.fillAmount = (gage - 60f) / 30f;
         }
         else if (30 <= gage && gage < 60) // 中サイズの泡
         {
             im = this.transform.GetChild(1).GetComponent<Image>();
+            im.fillAmount = (gage - 30f) / 30f;
         }
         else if (0 <= gage && gage < 30)
         {
             im = this.transform.GetChild(2).GetComponent<Image>();
+            im.fillAmount = gage / 30f;
         }
         else
         {
@@ -32,26 +40,6 @@ public class X_BubbleController : MonoBehaviour
             this.transform.GetChild(0).gameObject.SetActive(true);
             this.transform.GetChild(1).gameObject.SetActive(true);
             this.transform.GetChild(2).gameObject.SetActive(true);
-        }
-
-        if (im != null)
-        {
-            im.fillAmount = gage / gageTime;
-        }
-
-    }
-
-    // キー操作でゲージを操作する
-    public void TestBubble()
-    {
-        if (Input.GetKeyDown(KeyCode.T))
-        {
-            StartRecover();
-        }
-
-        if (Input.GetKeyDown(KeyCode.R))
-        {
-            StopRecover();
         }
     }
 
@@ -62,22 +50,75 @@ public class X_BubbleController : MonoBehaviour
 
         if (recovering)
         {
-            Debug.Log("増える");
             gage = Mathf.Clamp(gage + increaseValue, 0, gageTime);
         }
         else
         {
-            Debug.Log("減る");
             gage = Mathf.Clamp(gage - decreaseValue, 0, gageTime);
+        }
+
+        // ゲージがなくなった場合
+        if (gage <= 0f)
+        {
+            EmptyGage();
         }
     }
 
+    // ゲージが0になったときの処理
+    private void EmptyGage()
+    {
+        // 操作しているプレイヤーの取得
+        if (player == null)
+        {
+            players = GameObject.FindGameObjectsWithTag("Player");
+            foreach (GameObject p in players)
+            {
+                if (p.gameObject.GetComponent<NetPlayerController>().isLocalPlayer)
+                    player = p;
+            }
+        }
 
+        float playerHeight = player.GetComponentInChildren<Collider>().bounds.size.y;
+        float distance = 0f;
+        float minDistance = float.MaxValue;
+        int MoveIndex = -1;
+        Vector3 movePos = Vector3.zero;
+
+        // 一番距離が近い泡を取得
+        for (int i = 0; i < bubbles.Length; i++)
+        {
+            distance = Vector3.Distance(player.transform.position, bubbles[i].transform.GetChild(0).transform.position);
+            if (distance < minDistance)
+            {
+                minDistance = distance;
+                MoveIndex = i;
+            }
+        }
+
+        if (MoveIndex == -1)
+        {
+            Debug.Log("移動先がない");
+            return;
+        }
+        if (player == null)
+        {
+            Debug.Log("プレイヤーがnull");
+            return;
+        }
+
+        // プレイヤー移動
+        movePos = bubbles[MoveIndex].transform.GetChild(0).transform.position;
+        movePos.y += playerHeight;
+        player.transform.position = movePos;
+    }
+
+    // 回復開始
     public void StartRecover()
     {
         recovering = true;
     }
 
+    // 回復終了
     public void StopRecover()
     {
         recovering = false;

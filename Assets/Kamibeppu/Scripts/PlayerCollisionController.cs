@@ -12,7 +12,7 @@ public class PlayerCollisionController : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-        //bubble = GameObject.Find("Canvas").gameObject.GetComponentInChildren<X_BubbleController>();
+        bubble = GameObject.Find("Canvas").gameObject.GetComponentInChildren<X_BubbleController>();
     }
 
     private void OnCollisionEnter(Collision collision)
