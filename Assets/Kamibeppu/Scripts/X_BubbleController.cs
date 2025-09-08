@@ -107,6 +107,9 @@ public class X_BubbleController : MonoBehaviour
         }
 
         // ƒvƒŒƒCƒ„[ˆÚ“®
+        bubbles[MoveIndex].gameObject.GetComponentInChildren<ParticleSystem>().Play();
+        player.transform.GetChild(4).GetComponent<ParticleSystem>().Play();
+        gage = gageTime;
         movePos = bubbles[MoveIndex].transform.GetChild(0).transform.position;
         movePos.y += playerHeight;
         player.transform.position = movePos;
