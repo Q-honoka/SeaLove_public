@@ -33,6 +33,7 @@ public class SettingController : MonoBehaviour
     void Start()
     {
         sensitivitySlider.onValueChanged.AddListener(OnSensitivityChanged);
+        volumeSlider.onValueChanged.AddListener(OnVolumeChanged);
         autoRunToggle.onValueChanged.AddListener(OnAutoRunClicked);
 
         if (autoRunToggle != null)
@@ -68,6 +69,15 @@ public class SettingController : MonoBehaviour
         }
     }
 
+    public void OnAutoRunClicked(bool isAutoRun)
+    {
+        if (player != null)
+        {
+            player.GetComponent<PlayerController>().isAutoRun = isAutoRun;
+            GameSettings.isAutoRun = isAutoRun;
+        }
+    }
+
     private void OnSensitivityChanged(float sensitivity)
     {
         if (player != null)
@@ -77,12 +87,8 @@ public class SettingController : MonoBehaviour
         }
     }
 
-    public void OnAutoRunClicked(bool isAutoRun)
+    private void OnVolumeChanged(float volume)
     {
-        if (player != null)
-        {
-            player.GetComponent<PlayerController>().isAutoRun = isAutoRun;
-            GameSettings.isAutoRun = isAutoRun;
-        }
+        SoundManager.bgmVolume = volume;
     }
 }

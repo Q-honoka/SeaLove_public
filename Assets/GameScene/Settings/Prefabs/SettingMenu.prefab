@@ -303,11 +303,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1428707831623392991, guid: 6df034c042352254eaa6e42307326591, type: 3}
       propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1428707831623392991, guid: 6df034c042352254eaa6e42307326591, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 5506075309618710706}
     - target: {fileID: 1428707831623392991, guid: 6df034c042352254eaa6e42307326591, type: 3}
       propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1428707831623392991, guid: 6df034c042352254eaa6e42307326591, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnAutoRunClicked
+      objectReference: {fileID: 0}
+    - target: {fileID: 1428707831623392991, guid: 6df034c042352254eaa6e42307326591, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SettingController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1428707831623392991, guid: 6df034c042352254eaa6e42307326591, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6239701665784890948, guid: 6df034c042352254eaa6e42307326591, type: 3}
       propertyPath: m_Pivot.x
