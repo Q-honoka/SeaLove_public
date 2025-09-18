@@ -8300,6 +8300,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 110297485811900104, guid: b01a3cb31b3a961468bc93913d99880e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 696871197636670276, guid: b01a3cb31b3a961468bc93913d99880e, type: 3}
       propertyPath: m_Layer
       value: 7
