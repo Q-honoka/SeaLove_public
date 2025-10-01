@@ -23,7 +23,7 @@ public class ScoreController : MonoBehaviour
     {
         if (SceneManager.GetActiveScene().name == "GameScene")
         {
-            if (modeManager.mode == (int)ModeManager.GAMEMODE.collaborationMode)
+            if (modeManager.mode == (int)ModeManager.GAMEMODE.CollaborationMode)
                 totalScore = GetTotalScore();
             else if(modeManager.mode == (int)ModeManager.GAMEMODE.BattleMode)
             {

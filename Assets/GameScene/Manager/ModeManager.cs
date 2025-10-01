@@ -7,7 +7,7 @@ public class ModeManager : NetworkBehaviour
     public enum GAMEMODE
     {
         None,
-        collaborationMode,
+        CollaborationMode,
         BattleMode
     }
 

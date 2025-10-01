@@ -1,19 +1,22 @@
 using Mirror;
-using UnityEditor.Rendering;
 using UnityEngine;
 //using static UnityEditor.PlayerSettings;
 
 public class TutorialCameraController : MonoBehaviour
 {
-    GameObject player;
+    public GameObject player;
 
     void Update()
     {
         if (player == null)
+        {
             player = MyPlayerOb();
+            this.transform.parent = player.transform;
+            this.transform.localRotation = Quaternion.Euler(0, 0, 0);
+        }
         else
         {
-            Vector3 pos = CheckWall();
+            Vector3 pos = CheckWall(player);
             if (pos != Vector3.zero)
             {
                 this.transform.position = pos + player.transform.forward * 0.1f;
@@ -21,15 +24,17 @@ public class TutorialCameraController : MonoBehaviour
             else
             {
                 this.transform.localPosition = new Vector3(0, 1, -2.5f);
+                this.transform.localRotation = Quaternion.Euler(0, 0, 0);
             }
         }
     }
-    Vector3 CheckWall()
+
+    Vector3 CheckWall(GameObject playerOb)
     {
         float dis = 1.35f;
         int layerMask = (1 << 7);
 
-        Ray ray = new Ray(this.transform.position, this.transform.forward * -1.25f + this.transform.up * 0.5f);
+        Ray ray = new Ray(playerOb.transform.position, playerOb.transform.forward * -1.25f + playerOb.transform.up * 0.5f);
         Debug.DrawRay(ray.origin, ray.direction * dis);
         RaycastHit hit;
         if (Physics.Raycast(ray, out hit, dis, layerMask))

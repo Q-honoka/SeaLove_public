@@ -8,7 +8,7 @@ public class TitleButton : MonoBehaviour
     public void OnClickStart()
     {
         se.Play();
-        ModeManager.staticMode = (int)ModeManager.GAMEMODE.collaborationMode;
+        ModeManager.staticMode = (int)ModeManager.GAMEMODE.CollaborationMode;
         LoadSceneManager.Instance.LoadScene("TutorialScene", 1f);
     }
 

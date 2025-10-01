@@ -24,7 +24,7 @@ public class ResultManager : NetworkBehaviour
             else
                 mode = modeManager.mode;
 
-            if (mode == (int)ModeManager.GAMEMODE.collaborationMode)
+            if (mode == (int)ModeManager.GAMEMODE.CollaborationMode)
             {
                 GameObject.Find("Collabo").gameObject.SetActive(true);
                 GameObject.Find("Battle").gameObject.SetActive(false);
