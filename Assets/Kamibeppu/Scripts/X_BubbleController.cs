@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -106,10 +107,15 @@ public class X_BubbleController : MonoBehaviour
             return;
         }
 
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            transform.GetChild(i).GetComponent<Image>().fillAmount = 1f;
+        }
+
         // ÉvÉåÉCÉÑÅ[à⁄ìÆ
         bubbles[MoveIndex].gameObject.GetComponentInChildren<ParticleSystem>().Play();
         player.transform.GetChild(4).GetComponent<ParticleSystem>().Play();
-        //gage = gageTime;
+        gage = gageTime;
         movePos = bubbles[MoveIndex].transform.GetChild(0).transform.position;
         movePos.y += playerHeight;
         player.transform.position = movePos;
