@@ -128,11 +128,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   toggleLoveSprite:
-  - {fileID: 21300000, guid: 2accaf96ee816494d9ed2d43c856a043, type: 3}
-  - {fileID: 21300000, guid: 0f85caa287c88844892caf3bd801eff9, type: 3}
+  - {fileID: 21300000, guid: d6854a94189f64044b3c43d77400a37f, type: 3}
+  - {fileID: 21300000, guid: 32396f6cf8f3fa04882688775a1a53a9, type: 3}
   toggleSeaSprite:
-  - {fileID: 21300000, guid: fd93e798b31b06e4c96984b6d331f31a, type: 3}
-  - {fileID: 21300000, guid: e9c6bb34fc8bcbd4b9f26af4e37cb257, type: 3}
+  - {fileID: 21300000, guid: 404e097dcd432a24987207eb39c6f74f, type: 3}
+  - {fileID: 21300000, guid: 4af74c93d0e1260418cc994e15e2456f, type: 3}
   autoRunToggle: {fileID: 344266936527354911}
   sensitivitySlider: {fileID: 2410569406659783533}
   volumeSlider: {fileID: 7221212083285529816}

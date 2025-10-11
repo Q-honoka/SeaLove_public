@@ -6572,7 +6572,7 @@ PrefabInstance:
     - target: {fileID: 2601557049570203495, guid: d386e1f9aab69af4b86b8ab989e55fb7, type: 3}
       propertyPath: m_audioClip
       value: 
-      objectReference: {fileID: 8300000, guid: 801689b98d89f5d4f8072f6d2f5de5c7, type: 3}
+      objectReference: {fileID: 8300000, guid: af0a325286b36a34c9863ef35df42f71, type: 3}
     - target: {fileID: 3444337838284413508, guid: d386e1f9aab69af4b86b8ab989e55fb7, type: 3}
       propertyPath: m_Name
       value: SoundManager
