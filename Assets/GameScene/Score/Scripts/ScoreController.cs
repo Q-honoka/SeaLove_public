@@ -4,6 +4,12 @@ using UnityEngine.SceneManagement;
 
 public class ScoreController : MonoBehaviour
 {
+    [SerializeField] private GameObject level1;
+    [SerializeField] private GameObject level2;
+    [SerializeField] private GameObject level3;
+
+    [Space]
+
     [SerializeField] private TextMeshProUGUI textMesh;
     private ModeManager modeManager;
     private static int totalScore;
@@ -13,9 +19,25 @@ public class ScoreController : MonoBehaviour
 
     private void Start()
     {
+        level1.SetActive(false);
+        level2.SetActive(false);
+        level3.SetActive(false);
+
         modeManager = GetComponent<ModeManager>();
         if (SceneManager.GetActiveScene().name == "ResultScene")
         {
+            if(100 <= totalScore)
+            {
+                level3.SetActive(true);
+            }
+            else if(50 <= totalScore)
+            {
+                level2.SetActive(true);
+            }
+            else
+            {
+                level1.SetActive(true);
+            }
             textMesh.text = $"Total:{totalScore}";
         }
     }
