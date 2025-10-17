@@ -19,14 +19,13 @@ public class ScoreController : MonoBehaviour
 
     private void Start()
     {
-        level1.SetActive(false);
-        level2.SetActive(false);
-        level3.SetActive(false);
-
         modeManager = GetComponent<ModeManager>();
         if (SceneManager.GetActiveScene().name == "ResultScene")
         {
-            if(100 <= totalScore)
+            level1.SetActive(false);
+            level2.SetActive(false);
+            level3.SetActive(false);
+            if (100 <= totalScore)
             {
                 level3.SetActive(true);
             }
@@ -46,8 +45,10 @@ public class ScoreController : MonoBehaviour
         if (SceneManager.GetActiveScene().name == "GameScene")
         {
             if (modeManager.mode == (int)ModeManager.GAMEMODE.CollaborationMode)
+            {
                 totalScore = GetTotalScore();
-            else if(modeManager.mode == (int)ModeManager.GAMEMODE.BattleMode)
+            }
+            else if (modeManager.mode == (int)ModeManager.GAMEMODE.BattleMode)
             {
                 myScore = GetMyScore();
                 otherScore = GetOtherScore();
