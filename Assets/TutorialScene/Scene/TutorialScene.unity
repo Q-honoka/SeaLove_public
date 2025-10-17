@@ -2761,6 +2761,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4529279971105695083, guid: b01a3cb31b3a961468bc93913d99880e, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4529279971105695083, guid: b01a3cb31b3a961468bc93913d99880e, type: 3}
+      propertyPath: m_Convex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4635071639424330630, guid: b01a3cb31b3a961468bc93913d99880e, type: 3}
       propertyPath: m_Size.x
       value: 1

@@ -136,7 +136,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f85bb5d870857142a5043482973f90c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  RespawnSeconds: 10
+  RespawnSeconds: 20
 --- !u!1 &4383347615832272743 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4366691193120727887, guid: 9907cffc46e236a4e9a16e6812082502, type: 3}
