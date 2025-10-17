@@ -143,7 +143,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f85bb5d870857142a5043482973f90c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  RespawnSeconds: 10
+  RespawnSeconds: 20
 --- !u!4 &965889472012200475 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8373970978761fd4893208fe9420ad8b, type: 3}

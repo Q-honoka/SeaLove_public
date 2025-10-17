@@ -157,22 +157,25 @@ public class UIContoroller : MonoBehaviour
         }
 
         // 設定画面処理
-        if (settingsMenu.activeSelf && selectedOb != null)
+        if(settingsMenu != null)
         {
-            // スライダーの操作
-            targetSlider = selectedOb.GetComponentInChildren<Slider>();
-            if (targetSlider != null && Mathf.Abs(stickX) > stickThreshould)
+            if (settingsMenu.activeSelf && selectedOb != null)
             {
-                Debug.Log("スライダー");
-                targetSlider.value += stickX * sliderSpeed;
-            }
+                // スライダーの操作
+                targetSlider = selectedOb.GetComponentInChildren<Slider>();
+                if (targetSlider != null && Mathf.Abs(stickX) > stickThreshould)
+                {
+                    Debug.Log("スライダー");
+                    targetSlider.value += stickX * sliderSpeed;
+                }
 
-            // トグルの操作
-            targetToggle = selectedOb.GetComponent<Toggle>();
-            if (targetToggle != null && JoyconSubmit())
-            {
-                Debug.Log("トグル");
-                targetToggle.isOn = !targetToggle.isOn;
+                // トグルの操作
+                targetToggle = selectedOb.GetComponent<Toggle>();
+                if (targetToggle != null && JoyconSubmit())
+                {
+                    Debug.Log("トグル");
+                    targetToggle.isOn = !targetToggle.isOn;
+                }
             }
         }
 
