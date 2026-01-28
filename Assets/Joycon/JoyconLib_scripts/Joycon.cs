@@ -228,8 +228,6 @@ public class Joycon
     // スティックの傾きの取得
     public float[] GetStick(/*float[] s*/)
     {
-        //s = stick;
-        //return s;
         return stick;
     }
 
@@ -365,8 +363,10 @@ public class Joycon
         if (state > state_.NO_JOYCONS)
         {
             //byte[] report_buf = new byte[report_len];
-            while (reports.Count > 0)
+            int maxProcessCount = 5;
+            while (reports.Count > 0 && maxProcessCount > 0)
             {
+                maxProcessCount--;
                 Report rep;
                 lock (reports)
                 {
@@ -413,7 +413,7 @@ public class Joycon
 
         stick_precal[0] = (UInt16)(stick_raw[0] | ((stick_raw[1] & 0xf) << 8));
         stick_precal[1] = (UInt16)((stick_raw[1] >> 4) | (stick_raw[2] << 4));
-        stick = CenterSticks(stick_precal);
+        CenterSticks(stick_precal);
         lock (buttons)
         {
             lock (down_)
@@ -546,24 +546,24 @@ public class Joycon
     {
         first_imu_packet = true;
     }
-    private float[] CenterSticks(UInt16[] vals)
+    private void CenterSticks(UInt16[] vals)
     {
 
-        float[] s = { 0, 0 };
+        //float[] s = { 0, 0 };
         for (uint i = 0; i < 2; ++i)
         {
             float diff = vals[i] - stick_cal[2 + i];
-            if (Math.Abs(diff) < deadzone) vals[i] = 0;
+            if (Math.Abs(diff) < deadzone) stick[i] = 0;
             else if (diff > 0) // if axis is above center
             {
-                s[i] = diff / stick_cal[i];
+                stick[i] = diff / stick_cal[i];
             }
             else
             {
-                s[i] = diff / stick_cal[4 + i];
+                stick[i] = diff / stick_cal[4 + i];
             }
         }
-        return s;
+        //return s;
     }
 
     // コントローラーの振動(低周波,高周波,振動の強さ,振動する時間)

@@ -70,7 +70,7 @@ public class JoyconController : MonoBehaviour
         joyconR = joycons.Find(j => !j.isLeft);
 
         // 変数初期化
-        if(logText == null)
+        if (logText == null)
         {
             Debug.Log("TextMeshProが入ってない");
         }
@@ -95,27 +95,13 @@ public class JoyconController : MonoBehaviour
 
         if (joyconR == null || joyconL == null)
         {
-            Debug.Log("左右のjoyconが接続されていない");
-            Reconnect();
+            timer += Time.deltaTime;
+            if (timer > checkTime)
+            {
+                Reconnect();
+                timer = 0;
+            }
             return;
-        }
-
-        // 定期的に接続をチェックする
-        if (timer > checkTime)
-        {
-            Debug.Log("接続チェック");
-            Reconnect();
-            timer = 0;
-        }
-
-        // デバッグ用：Fキーでjoyconの接続を切断する
-        if (Input.GetKeyDown(KeyCode.F))
-        {
-            Debug.Log("デバッグ用：joyconの接続を切断");
-            if (joyconL != null) joyconL.Detach();
-            if (joyconR != null) joyconR.Detach();
-            joyconL = null;
-            joyconR = null;
         }
 
         InputData();
@@ -165,44 +151,52 @@ public class JoyconController : MonoBehaviour
     {
         // データの取得
         gyroL = joyconL.GetGyro();
+        accR = joyconR.GetAccel();
 
         float delta = Time.deltaTime * Mathf.Rad2Deg;
-
-        // ピッチ（上下）：ジャイロ積分
         pitch += gyroL.z * delta;
-
-        // ヨー（左右）：ジャイロ積分
         yaw += gyroL.y * delta;
 
         // 加速度測定
-        if (currentCount < inputCount)
-        {
-            // データ取得
-            accR = joyconR.GetAccel();
-            accY[currentCount] = accR.y;
+        if (currentCount >= inputCount) return;
 
-            // データが変わらなければ測定しない
-            if (oldAccY == accY[currentCount])
-            {
-                return;
-            }
+        accY[currentCount] = accR.y;
+        if (oldAccY == accY[currentCount]) return;
 
-            // 値の更新（高い）
-            if (high < accY[currentCount])
-            {
-                high = accY[currentCount];
-            }
+        if (high < accY[currentCount]) high = accY[currentCount];
+        if (low > accY[currentCount]) low = accY[currentCount];
 
-            // 値の更新（低い）
-            if (low > accY[currentCount])
-            {
-                low = accY[currentCount];
-            }
+        oldAccY = accY[currentCount];
+        currentCount++;
 
-            // ひとつ前の値の更新 と カウントのインクリメント
-            oldAccY = accY[currentCount];
-            currentCount++;
-        }
+        //if (currentCount < inputCount)
+        //{
+        //    // データ取得
+        //    accR = joyconR.GetAccel();
+        //    accY[currentCount] = accR.y;
+
+        //    // データが変わらなければ測定しない
+        //    if (oldAccY == accY[currentCount])
+        //    {
+        //        return;
+        //    }
+
+        //    // 値の更新（高い）
+        //    if (high < accY[currentCount])
+        //    {
+        //        high = accY[currentCount];
+        //    }
+
+        //    // 値の更新（低い）
+        //    if (low > accY[currentCount])
+        //    {
+        //        low = accY[currentCount];
+        //    }
+
+        //    // ひとつ前の値の更新 と カウントのインクリメント
+        //    oldAccY = accY[currentCount];
+        //    currentCount++;
+        //}
     }
 
 
@@ -234,13 +228,10 @@ public class JoyconController : MonoBehaviour
         // 測定回数データを取得
         if (currentCount >= inputCount)
         {
-            // 変数設定
-            currentCount = 0;
-            high = 0.0f;
-            low = 5.0f;
+            float range = MathF.Abs(high - low);
 
             // 振れ幅がしきい値より大きいなら移動
-            if (Mathf.Abs(high - low) > threshold && !isMove)
+            if (range > threshold && !isMove)
             {
                 isMove = true;
                 // 移動
@@ -249,6 +240,11 @@ public class JoyconController : MonoBehaviour
                 // 測定したデータをリセット
                 Array.Clear(accY, 0, accY.Length);
             }
+
+            // 変数設定
+            currentCount = 0;
+            high = -100.0f;
+            low = 100.0f;
 
         }
 

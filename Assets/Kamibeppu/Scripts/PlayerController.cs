@@ -17,6 +17,7 @@ public class PlayerController : MonoBehaviour
     private List<Joycon> joycons;
     private Joycon joyconR;
     private Joycon joyconL;
+    private float checkTime = 3.0f;
 
     /* 回転に使用する変数 */
     private float pitchThreshould = 45f;     // 上下の回転角度のしきい値
@@ -75,16 +76,17 @@ public class PlayerController : MonoBehaviour
     {
         if(joyconL == null || joyconR == null)
         {
-            //Debug.LogWarning("joyconが接続されていない");
-            if (Reconnect())  Debug.Log("成功");
-            else Debug.Log("失敗");
+            timer += Time.deltaTime;
+            if(timer >= checkTime)
+            {
+                Reconnect();
+                timer = 0f;
+            }
             return;
         }
 
         InputData();
-
         PlayerRotate();
-
         PlayerMove();
     }
 
@@ -99,18 +101,17 @@ public class PlayerController : MonoBehaviour
         // ジャイロ値に制限をかける
         gyro.z = Mathf.Abs(gyro.z) >= gyroMinThreshould ? gyro.z : 0;
         gyro.y = Mathf.Abs(gyro.y) >= gyroMinThreshould ? gyro.y : 0;
-        //gyro.z = Mathf.Clamp(gyro.z, -gyroMaxThreshould, gyroMaxThreshould);
-        //gyro.y = Mathf.Clamp(gyro.y, -gyroMaxThreshould, gyroMaxThreshould);
         // 補正をしたジャイロ値を代入
         gyroZ = gyro.z;
         gyroY = gyro.y;
 
         /* 加速度 */
-        if (isRun && isAutoRun)     // 自動移動の場合は加速度の取得をしない
-            return;
-        accY = joyconR.GetAccel().y;
-        if(accY > maxAcc) maxAcc = accY;
-        if(accY < minAcc) minAcc = accY;
+        if (!(isRun && isAutoRun))     // 自動移動の場合は加速度の取得をしない
+        {
+            accY = joyconR.GetAccel().y;
+            if (accY > maxAcc) maxAcc = accY;
+            if (accY < minAcc) minAcc = accY;
+        }
     }
 
     /// <summary>
@@ -118,25 +119,36 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void PlayerRotate()
     {
-        preRot = currRot;   // 回転処理前の回転を保存
+        //preRot = currRot;   // 回転処理前の回転を保存
 
-        pitch = gyroZ * Time.deltaTime * sensitivity;   // 上下
-        yaw = gyroY * Time.deltaTime * sensitivity;     // 左右
+        float pitchInput = gyroZ * sensitivity * Time.deltaTime;
+        float yawInput = gyroY * sensitivity * Time.deltaTime;
+        //pitch = gyroZ * Time.deltaTime * sensitivity;   // 上下
+        //yaw = gyroY * Time.deltaTime * sensitivity;     // 左右
 
         currRot = transform.eulerAngles;    // 現在の回転を取得
+        Vector3 nextRot = transform.eulerAngles;
 
         // 上下の回転の制限
-        currRot.x += pitch;
-        currRot.x = currRot.x > 180f ? currRot.x - 360f : currRot.x;    // -180～180度に変換
-        currRot.x = Mathf.Clamp(currRot.x, -pitchThreshould, pitchThreshould);  // 上下の回転角度を制限
-        currRot.x = (currRot.x + 360f) % 360f;  // 0～360度に変換
+        float currentX = nextRot.x > 180f ? nextRot.x - 360f : nextRot.x;
+        currentX += pitchInput;
+        currentX = Mathf.Clamp(currentX, -pitchThreshould, pitchThreshould);
+        nextRot.x = currentX;
+        //currRot.x += pitch;
+        //currRot.x = currRot.x > 180f ? currRot.x - 360f : currRot.x;    // -180～180度に変換
+        //currRot.x = Mathf.Clamp(currRot.x, -pitchThreshould, pitchThreshould);  // 上下の回転角度を制限
+        //currRot.x = (currRot.x + 360f) % 360f;  // 0～360度に変換
         // 左右の回転の制限
-        currRot.y += yaw;
+        nextRot.y += yawInput;
 
         // 自動回転処理
+        currRot = nextRot;
         AutoRotation();
+        nextRot = currRot;
 
-        transform.rotation = Quaternion.Euler(currRot);     // 回転を適用
+        transform.eulerAngles = nextRot;
+        preRot = nextRot;
+        //transform.rotation = Quaternion.Euler(currRot);     // 回転を適用
     }
 
     /// <summary>
@@ -157,7 +169,8 @@ public class PlayerController : MonoBehaviour
             }
             else
             {
-                currRot.y += autoRotSpeed;
+                // 毎フレームのデルタタイムを掛けることで、FPSに依存しない滑らかな回転になる
+                currRot.y += autoRotSpeed * Time.deltaTime * sensitivity;
             }
         }
 
@@ -174,7 +187,8 @@ public class PlayerController : MonoBehaviour
             }
             else
             {
-                currRot.y -= autoRotSpeed;
+                // 毎フレームのデルタタイムを掛けることで、FPSに依存しない滑らかな回転になる
+                currRot.y += autoRotSpeed * Time.deltaTime * sensitivity;
             }
         }
     }

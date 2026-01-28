@@ -32,6 +32,7 @@ public class UIContoroller : MonoBehaviour
     private float sliderSpeed = 0.5f;
     private float delta = 0f;
     private int rotDir = -1;
+    private BaseEventData cachedEventData;
 
     void Start()
     {
@@ -56,15 +57,17 @@ public class UIContoroller : MonoBehaviour
         isHold = SceneManager.GetActiveScene().name == "TutorialScene" ? true : false;
         inputStartTime = Time.time + inputDelay;
         selectedOb = EventSystem.current.currentSelectedGameObject;
-        if(settingsMenu != null)
+        if (settingsMenu != null)
         {
             initSelectSettingOb = settingsMenu.transform.GetChild(0).gameObject;
         }
+        cachedEventData = new BaseEventData(EventSystem.current);
     }
 
     void Update()
     {
         delta = Time.deltaTime;
+        GameObject preObj = selectedOb;
         selectedOb = EventSystem.current.currentSelectedGameObject;
         // 入力可能時間になるまで処理しない
         if (inputTimer < inputStartTime)
@@ -113,7 +116,7 @@ public class UIContoroller : MonoBehaviour
         // 決定処理
         if (JoyconSubmit())
         {
-            ExecuteEvents.Execute(selectedOb, new BaseEventData(EventSystem.current), ExecuteEvents.submitHandler);
+            ExecuteEvents.Execute(selectedOb, cachedEventData, ExecuteEvents.submitHandler);
             if (selectedOb.GetComponent<Button>() != null && isHold && !settingsMenu.activeSelf)
             {
                 Debug.Log("長押し決定完了");
@@ -127,7 +130,7 @@ public class UIContoroller : MonoBehaviour
         if (joyconR.GetButtonDown(Joycon.Button.DPAD_DOWN))
         {
             Debug.Log("キャンセル");
-            ExecuteEvents.Execute(selectedOb, new BaseEventData(EventSystem.current), ExecuteEvents.cancelHandler);
+            ExecuteEvents.Execute(selectedOb, cachedEventData, ExecuteEvents.cancelHandler);
             if (selectedOb.GetComponent<Button>() != null && isHold && !settingsMenu.activeSelf)
             {
                 selectedOb.GetComponent<Button>().interactable = true;
@@ -157,23 +160,27 @@ public class UIContoroller : MonoBehaviour
         }
 
         // 設定画面処理
-        if(settingsMenu != null)
+        if (settingsMenu != null)
         {
             if (settingsMenu.activeSelf && selectedOb != null)
             {
                 // スライダーの操作
-                targetSlider = selectedOb.GetComponentInChildren<Slider>();
+                if (preObj != selectedOb)
+                {
+                    if (selectedOb.GetComponent<Toggle>() != null)
+                    {
+                        targetToggle = selectedOb.GetComponent<Toggle>();
+                        targetSlider = (targetToggle == null) ? selectedOb.GetComponentInChildren<Slider>() : null;
+                    }
+                }
                 if (targetSlider != null && Mathf.Abs(stickX) > stickThreshould)
                 {
-                    Debug.Log("スライダー");
                     targetSlider.value += stickX * sliderSpeed;
                 }
 
                 // トグルの操作
-                targetToggle = selectedOb.GetComponent<Toggle>();
                 if (targetToggle != null && JoyconSubmit())
                 {
-                    Debug.Log("トグル");
                     targetToggle.isOn = !targetToggle.isOn;
                 }
             }
@@ -191,7 +198,7 @@ public class UIContoroller : MonoBehaviour
             else
             {
                 EventSystem.current.SetSelectedGameObject(initSelectButton);
-                selectedOb= EventSystem.current.currentSelectedGameObject;
+                selectedOb = EventSystem.current.currentSelectedGameObject;
             }
         }
     }
